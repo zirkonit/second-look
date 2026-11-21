@@ -1,0 +1,12 @@
+{
+  "name": "@second-look/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --experimental-strip-types --env-file-if-exists=../../.env src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.23.8"
+  }
+}

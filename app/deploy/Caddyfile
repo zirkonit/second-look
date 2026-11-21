@@ -1,0 +1,9 @@
+# TLS and nothing else: Caddy gets the certificate, Second Look does the rest.
+# Set SECOND_LOOK_DOMAIN in Caddy's environment to the name volunteers will
+# open (for example in /etc/systemd/system/caddy.service.d/env.conf), or
+# replace the placeholder below with the name itself.
+
+{$SECOND_LOOK_DOMAIN} {
+	encode gzip
+	reverse_proxy localhost:8790
+}

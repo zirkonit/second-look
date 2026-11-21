@@ -1,0 +1,28 @@
+# Second Look as one systemd service: the API (which also serves the client),
+# the worker and the pricer, started and restarted together by scripts/start.ts.
+#
+#   sudo cp deploy/second-look.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now second-look
+#   journalctl -u second-look -f
+
+[Unit]
+Description=Second Look: book pricing for FOPAL volunteers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=secondlook
+WorkingDirectory=/opt/second-look/app
+# OPENAI_API_KEY, BROWSER_USE_API_KEY and ACCESS_CODE: see .env.example.
+EnvironmentFile=/opt/second-look/app/.env
+# The database and the photographs. Back this directory up.
+Environment=SECOND_LOOK_DATA=/var/lib/second-look
+# 8790, not the default 8787, so that it can share a machine with the app it was cut from.
+Environment=PORT=8790
+ExecStart=/usr/bin/node --experimental-strip-types scripts/start.ts
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

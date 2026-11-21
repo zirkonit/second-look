@@ -1,0 +1,19 @@
+all     n=160  r3 loss 1.24 + api 12.5¢ = 1.37 | r4 1.21 + 12.9¢ = 1.34 | r4−r3 -0.028 ± 0.045 | BF share 3%→12% (9→32 books) | S62h 10%→10% | same path 101/160
+isbn    n= 52  r3 loss 0.67 + api 9.6¢ = 0.77 | r4 0.59 + 10.0¢ = 0.69 | r4−r3 -0.072 ± 0.033 | BF share 3%→13% (5→13 books) | S62h 4%→4% | same path 32/52
+modern  n= 67  r3 loss 1.47 + api 12.8¢ = 1.60 | r4 1.57 + 13.8¢ = 1.71 | r4−r3 +0.108 ± 0.092 | BF share 4%→13% (4→16 books) | S62h 10%→12% | same path 39/67
+old     n= 41  r3 loss 2.30 + api 20.4¢ = 2.51 | r4 2.05 + 19.0¢ = 2.24 | r4−r3 -0.264 ± 0.136 | BF share 0%→6% (0→3 books) | S62h 28%→21% | same path 30/41
+
+biggest r4 gains:
+  b231 old    V $29  r3 T→S62h→S61 $32 (loss 12.63)  r4 T→S61→S62h→BF (none) $14 (loss 7.25)
+  b244 old    V $81  r3 T→S61→S62h $99 (loss 17.95)  r4 T→S62h→S61 $94 (loss 13.51)
+  b202 modern V $57  r3 T→S62h→S61 $65 (loss 9.11)  r4 T→S62h→S61→BF $57 (loss 5.20)
+  b234 old    V $21  r3 T→S61 $13 (loss 3.14)  r4 T→S61→S62h $10 (loss 0.80)
+  b140 isbn   V $39  r3 T→S61→S62h $36 (loss 4.39)  r4 T→S61→S62h→BF $38 (loss 3.01)
+  b139 isbn   V $63  r3 T→S61→S62h→BF $58 (loss 5.59)  r4 T→S62h→BF→S61 $63 (loss 4.36)
+biggest r4 losses:
+  b173 modern V $9  r3 T→S61 $4 (loss 0.44)  r4 T $3 (loss 0.92)
+  b156 modern V $17  r3 T→S61 $8 (loss 0.80)  r4 T→S61 $9 (loss 1.27)
+  b176 modern V $26  r3 T→S61 $12 (loss 3.44)  r4 T→S61→S62h→BF $14 (loss 3.77)
+  b204 modern V $37  r3 T→S61→S62h $36 (loss 5.24)  r4 T→S61→S62h→BF $33 (loss 5.99)
+  b158 modern V $29  r3 T→S61→S62h→BF $33 (loss 12.48)  r4 T→S61→S62h $35 (loss 14.11)
+  b190 modern V $40  r3 T→S61→S62h $45 (loss 5.87)  r4 S61→T→BF (none)→S62h $56 (loss 16.12)

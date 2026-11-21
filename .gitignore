@@ -1,0 +1,20 @@
+# Secrets and local configuration
+.env
+
+# Dependencies, builds, local data
+node_modules/
+dist/
+.data/
+__pycache__/
+*.pyc
+.DS_Store
+
+# The benchmark's raw API responses and run logs stay local;
+# the recorded figures are in bench/results*.jsonl.
+bench/raw/
+*.log
+
+# The course reports are submitted separately.
+/proposal_aldine.*
+/progress_aldine.*
+/latexmkrc

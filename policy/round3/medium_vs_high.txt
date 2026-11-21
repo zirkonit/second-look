@@ -1,0 +1,40 @@
+
+every source (90 books)
+  high                                     1.07   vs high +0.00 ± 0.00
+  medium                                   1.12   vs high +0.05 ± 0.06
+  medium at high's thresholds              1.09   vs high +0.01 ± 0.04
+  high + BookFinder                        1.05   vs high -0.02 ± 0.02
+  medium + BookFinder                      1.10   vs high +0.02 ± 0.06
+  medium at high's thresholds + BookFinder 1.06   vs high -0.01 ± 0.05
+
+independent (30 books)
+  high                                     1.78   vs high +0.00 ± 0.00
+  medium                                   2.02   vs high +0.24 ± 0.13
+  medium at high's thresholds              1.91   vs high +0.13 ± 0.11
+  high + BookFinder                        1.73   vs high -0.05 ± 0.05
+  medium + BookFinder                      1.97   vs high +0.20 ± 0.14
+  medium at high's thresholds + BookFinder 1.86   vs high +0.08 ± 0.12
+
+left unused (90 books)
+  high                                     1.82   vs high +0.00 ± 0.00
+  medium                                   1.94   vs high +0.12 ± 0.13
+  medium at high's thresholds              1.79   vs high -0.03 ± 0.10
+  high + BookFinder                        1.80   vs high -0.02 ± 0.03
+  medium + BookFinder                      1.91   vs high +0.09 ± 0.14
+  medium at high's thresholds + BookFinder 1.76   vs high -0.06 ± 0.11
+
+frozen 30->60 (60 books)
+  high                                     1.50   vs high +0.00 ± 0.00
+  medium                                   1.42   vs high -0.08 ± 0.11
+  medium at high's thresholds              1.30   vs high -0.19 ± 0.10
+  high + BookFinder                        1.37   vs high -0.13 ± 0.06
+  medium + BookFinder                      1.58   vs high +0.08 ± 0.23
+  medium at high's thresholds + BookFinder 1.43   vs high -0.07 ± 0.23
+
+API $/book and share of books reaching a Sol 6.2 tier (weighted, LOO):
+  high                                     0.138   12%  (49/90 panel)
+  medium                                   0.179   55%  (71/90 panel)
+  medium at high's thresholds              0.126   14%  (51/90 panel)
+  high + BookFinder                        0.141   13%  (51/90 panel)
+  medium + BookFinder                      0.183   55%  (71/90 panel)
+  medium at high's thresholds + BookFinder 0.130   14%  (52/90 panel)

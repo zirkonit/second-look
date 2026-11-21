@@ -1,0 +1,11 @@
+book_id,row,band,band_size,weight,price,title,author,year,isbn,isbn_note,isbn_raw,lccn,asin,signed,numbered
+b01,447,$0-5,154,154.0,4.97,the Historic Shops & Restaurants of New York: a guide to century-old establishments in the city,Ellen Williams,,9781892145154,,978-1892145154,,,FALSE,
+b02,824,$5-10,480,240.0,6.07,"Scribes, Warriors and Kings: The City of Copan and the Ancient Maya (New Aspects of Antiquity)",William L. Fash,1991,9780500390283,,978-0500390283,91-65316,,FALSE,
+b03,193,$5-10,480,240.0,8.49,Christmas in America,David Cohen,,2179687,isbn_check_digit_fails,2179687,,,FALSE,
+b04,1103,$10-20,415,207.5,16.77,Edgar Degas: Life and Work,Denys Sutton,1986,0847807339,isbn_leading_zero_restored,847807339,86-42702,,,
+b05,864,$10-20,415,207.5,11.0,"Horizon: A Magazine of the Arts, Summer 1971",,1971,,,,,,FALSE,
+b06,1407,$20-50,296,148.0,22.98,The Poetic Home: Designing the 19th-Century Domestic Interior,Stefan Muthesius,2009,9780500514191,,978-0-500-51419-1,2007910202,,,
+b07,1399,$20-50,296,148.0,25.0,Nature's Palette: A Color Reference System from the Natural World,,2021,,isbn_lost_to_scientific_notation,9.78069E+12,2020941844,,,
+b08,610,$50-100,68,68.0,60.0,Преподобный Серафимъ Саровскiй,В. Н. Ильинъ,1925,,,,,,FALSE,
+b09,1343,$100-250,27,27.0,190.0,"The Angler's Guide: Being a new, plain, and complete, practical treatise on the art of angling for sea, river, and pond fish; deduced from many years' practice, experience, and observation. To which is added, a treatise on trolling. The whole illustrated with numerous new cuts and engravings.",T. F. Salter,1825,,,,,,,
+b10,921,$250+,8,8.0,600.0,A text-book on orthopedic surgery,Willis C. Campbell,1930,,,,,,,

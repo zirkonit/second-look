@@ -1,0 +1,4385 @@
+{
+"policyGenerated": "2026-11-20T21:37:02+00:00",
+"books": [
+{
+"id": "b01",
+"segment": "isbn",
+"figures": {
+"sol61-low": 6.0,
+"terra61-medium": 5.0,
+"sol62-high": 4.0
+},
+"ceiling": 4.36,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 4.547781765404853,
+"mean": 1.5196876561095312
+},
+{
+"id": "b02",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 8.0,
+"sol62-high": 6.0
+},
+"ceiling": 5.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.545816238438114,
+"mean": 1.8837252944911773
+},
+{
+"id": "b03",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 6.0,
+"sol62-high": 7.0
+},
+"ceiling": 6.79,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.221471725748101,
+"mean": 1.6529069543738806
+},
+{
+"id": "b04",
+"segment": "isbn",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 30.0,
+"sol62-high": 22.0
+},
+"ceiling": 21.88,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 23.56489201327968,
+"mean": 3.1644000642792265
+},
+{
+"id": "b05",
+"segment": "modern",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 7.0,
+"sol62-high": 8.0
+},
+"ceiling": 13.9,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 3.0,
+"value": 6.22512474066521,
+"mean": 1.83172961654653
+},
+{
+"id": "b06",
+"segment": "isbn",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 32.0,
+"sol62-high": 23.0
+},
+"ceiling": 22.72,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 11.0,
+"value": 22.410404896727428,
+"mean": 3.1034376878862795
+},
+{
+"id": "b07",
+"segment": "modern",
+"figures": {
+"sol61-low": 22.0,
+"terra61-medium": 23.0,
+"sol62-high": 21.0
+},
+"ceiling": 23.74,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.102258501523618,
+"mean": 2.899055373179017
+},
+{
+"id": "b08",
+"segment": "old",
+"figures": {
+"sol61-low": 65.0,
+"terra61-medium": 75.0,
+"sol62-high": 60.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 50.061253007947876,
+"value": 50.061253007947876,
+"mean": 3.9117820392578917
+},
+{
+"id": "b09",
+"segment": "old",
+"figures": {
+"sol61-low": 200.0,
+"terra61-medium": 130.0,
+"sol62-high": 130.0
+},
+"ceiling": 150.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 113.2420351318714,
+"value": 113.2420351318714,
+"mean": 4.726289659838051
+},
+{
+"id": "b10",
+"segment": "old",
+"figures": {
+"sol61-low": 250.0,
+"terra61-medium": 250.0,
+"sol62-high": 200.0
+},
+"ceiling": 230.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 171.39084090960037,
+"value": 171.39084090960037,
+"mean": 5.147227023585192
+},
+{
+"id": "b11",
+"segment": "isbn",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 10.0,
+"sol62-high": 12.0
+},
+"ceiling": 11.76,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.896636068771292,
+"mean": 2.5590697235667292
+},
+{
+"id": "b12",
+"segment": "isbn",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 35.0,
+"sol62-high": 25.0
+},
+"ceiling": 24.96,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 12.0,
+"value": 25.409088161328917,
+"mean": 3.236517582850005
+},
+{
+"id": "b13",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 20.0,
+"sol62-high": 15.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.43982346813361,
+"mean": 2.670805792665203
+},
+{
+"id": "b14",
+"segment": "isbn",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 16.0,
+"sol62-high": 15.0
+},
+"ceiling": 12.3,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.732390132565813,
+"mean": 2.6143478891510727
+},
+{
+"id": "b15",
+"segment": "isbn",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 15.0,
+"sol62-high": 12.0
+},
+"ceiling": 6.22,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.81736083944827,
+"mean": 2.380983264773077
+},
+{
+"id": "b16",
+"segment": "modern",
+"figures": {
+"sol61-low": 60.0,
+"terra61-medium": 75.0,
+"sol62-high": 30.0
+},
+"ceiling": 72.58,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 45.27622547425697,
+"value": 45.27622547425697,
+"mean": 3.8075745992017245
+},
+{
+"id": "b17",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 40.0
+},
+"ceiling": 66.72,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 31.063621311869525,
+"value": 31.063621311869525,
+"mean": 3.4371317791090807
+},
+{
+"id": "b18",
+"segment": "isbn",
+"figures": {
+"sol61-low": 150.0,
+"terra61-medium": 150.0,
+"sol62-high": 115.0
+},
+"ceiling": 99.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 109.05506793114736,
+"value": 109.05506793114736,
+"mean": 4.691871263688429
+},
+{
+"id": "b19",
+"segment": "modern",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 45.0,
+"sol62-high": 30.0
+},
+"ceiling": 38.25,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 32.25625147602313,
+"value": 32.25625147602313,
+"mean": 3.471675665423466
+},
+{
+"id": "b20",
+"segment": "modern",
+"figures": {
+"sol61-low": 110.0,
+"terra61-medium": 110.0,
+"sol62-high": 115.0
+},
+"ceiling": 88.88,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 88.09046689197179,
+"value": 88.09046689197179,
+"mean": 4.475749997077058
+},
+{
+"id": "b21",
+"segment": "old",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.0,
+"sol62-high": 12.0
+},
+"ceiling": 16.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.07331919012409,
+"mean": 2.2041440222228177
+},
+{
+"id": "b22",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 20.0,
+"sol62-high": 20.0
+},
+"ceiling": 24.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.807091470968532,
+"mean": 2.7001110057324116
+},
+{
+"id": "b23",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 20.0,
+"sol62-high": 20.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.807091470968532,
+"mean": 2.7001110057324116
+},
+{
+"id": "b24",
+"segment": "old",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 15.0,
+"sol62-high": 15.0
+},
+"ceiling": 9.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.512947976630603
+},
+{
+"id": "b25",
+"segment": "old",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 30.0,
+"sol62-high": 25.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 23.862689574983474,
+"mean": 3.1716947849498016
+},
+{
+"id": "b26",
+"segment": "old",
+"figures": {
+"sol61-low": 70.0,
+"terra61-medium": 75.0,
+"sol62-high": 65.0
+},
+"ceiling": 99.1,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 52.64019220616733,
+"value": 52.64019220616733,
+"mean": 3.9607157962576
+},
+{
+"id": "b27",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 45.0,
+"sol62-high": 30.0
+},
+"ceiling": 152.78,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 31.063621311869525,
+"value": 31.063621311869525,
+"mean": 3.4380036738020907
+},
+{
+"id": "b28",
+"segment": "old",
+"figures": {
+"sol61-low": 60.0,
+"terra61-medium": 90.0,
+"sol62-high": 45.0
+},
+"ceiling": 45.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 47.60866075318308,
+"value": 47.60866075318308,
+"mean": 3.866691965196181
+},
+{
+"id": "b29",
+"segment": "old",
+"figures": {
+"sol61-low": 50.0,
+"terra61-medium": 40.0,
+"sol62-high": 40.0
+},
+"ceiling": 39.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 32.66388470573837,
+"value": 32.66388470573837,
+"mean": 3.491891593943984
+},
+{
+"id": "b30",
+"segment": "old",
+"figures": {
+"sol61-low": 1100.0,
+"terra61-medium": 1100.0,
+"sol62-high": 1200.0
+},
+"ceiling": 27.95,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 793.1731572391618,
+"value": 793.1731572391618,
+"mean": 6.676719191692938
+},
+{
+"id": "b31",
+"segment": "isbn",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 4.5,
+"sol62-high": 4.5
+},
+"ceiling": 4.4,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 2.0,
+"value": 4.011069980062842,
+"mean": 1.38729481421761
+},
+{
+"id": "b32",
+"segment": "isbn",
+"figures": {
+"sol61-low": 6.0,
+"terra61-medium": 5.0,
+"sol62-high": 6.5
+},
+"ceiling": 5.25,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 4.547781765404853,
+"mean": 1.5196876561095312
+},
+{
+"id": "b33",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.5,
+"sol62-high": 8.0
+},
+"ceiling": 8.78,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.159015628321399,
+"mean": 2.320643255452756
+},
+{
+"id": "b34",
+"segment": "isbn",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 7.5,
+"sol62-high": 6.0
+},
+"ceiling": 7.25,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 5.99495938661423,
+"mean": 1.786621623186635
+},
+{
+"id": "b35",
+"segment": "modern",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 8.0,
+"sol62-high": 7.5
+},
+"ceiling": 7.33,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.383456948531039,
+"mean": 1.859919612379254
+},
+{
+"id": "b36",
+"segment": "isbn",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 7.0,
+"sol62-high": 6.0
+},
+"ceiling": 5.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 4.903692652210606,
+"mean": 1.5857441365201583
+},
+{
+"id": "b37",
+"segment": "isbn",
+"figures": {
+"sol61-low": 22.0,
+"terra61-medium": 20.0,
+"sol62-high": 20.0
+},
+"ceiling": 12.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 16.788393352662826,
+"mean": 2.8192952549322694
+},
+{
+"id": "b38",
+"segment": "modern",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 8.0,
+"sol62-high": 5.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.383456948531039,
+"mean": 1.859919612379254
+},
+{
+"id": "b39",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 18.0
+},
+"ceiling": 21.29,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.01539954728131,
+"mean": 2.9957695533568085
+},
+{
+"id": "b40",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 15.0,
+"sol62-high": 11.0
+},
+"ceiling": 16.05,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.732390132565813,
+"mean": 2.6227912777759217
+},
+{
+"id": "b41",
+"segment": "isbn",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 15.0,
+"sol62-high": 13.0
+},
+"ceiling": 12.08,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.81736083944827,
+"mean": 2.380983264773077
+},
+{
+"id": "b42",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 9.0,
+"sol62-high": 7.0
+},
+"ceiling": 24.03,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.2376122219442145,
+"mean": 1.9780946866266678
+},
+{
+"id": "b43",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 24.0
+},
+"ceiling": 22.29,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.01539954728131,
+"mean": 2.9957695533568085
+},
+{
+"id": "b44",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 27.0
+},
+"ceiling": 41.13,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 13.0,
+"value": 27.05569961682046,
+"mean": 3.296586302505122
+},
+{
+"id": "b45",
+"segment": "isbn",
+"figures": {
+"sol61-low": 16.0,
+"terra61-medium": 17.0,
+"sol62-high": 15.0
+},
+"ceiling": 15.84,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.224654052004896,
+"mean": 2.5836914805276616
+},
+{
+"id": "b46",
+"segment": "modern",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 22.0,
+"sol62-high": 20.0
+},
+"ceiling": 26.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.01539954728131,
+"mean": 2.995793728001547
+},
+{
+"id": "b47",
+"segment": "isbn",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 45.0,
+"sol62-high": 25.0
+},
+"ceiling": 27.23,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 13.0,
+"value": 27.397611702457784,
+"mean": 3.3161123762355746
+},
+{
+"id": "b48",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": 12.0
+},
+"ceiling": 9.15,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.414776065939309,
+"mean": 2.1244552789501485
+},
+{
+"id": "b49",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 30.0,
+"sol62-high": 24.0
+},
+"ceiling": 178.24,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 22.13073131198465,
+"mean": 3.0976705258012913
+},
+{
+"id": "b50",
+"segment": "modern",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 100.0,
+"sol62-high": 75.0
+},
+"ceiling": 322.19,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 59.683851798283484,
+"value": 59.683851798283484,
+"mean": 4.086663744050766
+},
+{
+"id": "b51",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 30.0
+},
+"ceiling": 89.01,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 13.0,
+"value": 27.743844647505924,
+"mean": 3.3256287217407463
+},
+{
+"id": "b52",
+"segment": "modern",
+"figures": {
+"sol61-low": 50.0,
+"terra61-medium": 50.0,
+"sol62-high": 40.0
+},
+"ceiling": 46.48,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 38.942422268655484,
+"value": 38.942422268655484,
+"mean": 3.6575255460592224
+},
+{
+"id": "b53",
+"segment": "isbn",
+"figures": {
+"sol61-low": 50.0,
+"terra61-medium": 50.0,
+"sol62-high": 35.0
+},
+"ceiling": 27.31,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 35.22017099471013,
+"value": 35.22017099471013,
+"mean": 3.5652856363437753
+},
+{
+"id": "b54",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 22.0
+},
+"ceiling": 3.98,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.01539954728131,
+"mean": 2.9957695533568085
+},
+{
+"id": "b55",
+"segment": "modern",
+"figures": {
+"sol61-low": 110.0,
+"terra61-medium": 120.0,
+"sol62-high": 110.0
+},
+"ceiling": 90.28,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 90.33099357954575,
+"value": 90.33099357954575,
+"mean": 4.497776306635643
+},
+{
+"id": "b56",
+"segment": "modern",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 40.0,
+"sol62-high": 30.0
+},
+"ceiling": 34.99,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 14.0,
+"value": 28.44949222257069,
+"mean": 3.344441236736566
+},
+{
+"id": "b57",
+"segment": "modern",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 45.0,
+"sol62-high": 35.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 33.494670464801196,
+"value": 33.494670464801196,
+"mean": 3.5077800632955114
+},
+{
+"id": "b58",
+"segment": "modern",
+"figures": {
+"sol61-low": 60.0,
+"terra61-medium": 45.0,
+"sol62-high": 40.0
+},
+"ceiling": 45.29,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 38.942422268655484,
+"value": 38.942422268655484,
+"mean": 3.6645794279993464
+},
+{
+"id": "b59",
+"segment": "modern",
+"figures": {
+"sol61-low": 75.0,
+"terra61-medium": 110.0,
+"sol62-high": 65.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder (none)",
+"sol61-low"
+],
+"price": 67.67000681775853,
+"value": 67.67000681775853,
+"mean": 4.218769609116546
+},
+{
+"id": "b60",
+"segment": "isbn",
+"figures": {
+"sol61-low": 125.0,
+"terra61-medium": 120.0,
+"sol62-high": 120.0
+},
+"ceiling": 49.01,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 93.79908465042702,
+"value": 93.79908465042702,
+"mean": 4.5437411519065165
+},
+{
+"id": "b61",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 20.0,
+"sol62-high": 20.0
+},
+"ceiling": 45.68,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 16.167665791218027,
+"mean": 2.783579082866958
+},
+{
+"id": "b62",
+"segment": "isbn",
+"figures": {
+"sol61-low": 150.0,
+"terra61-medium": 150.0,
+"sol62-high": 150.0
+},
+"ceiling": 144.48,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 123.64746858754368,
+"value": 123.64746858754368,
+"mean": 4.812129426809351
+},
+{
+"id": "b63",
+"segment": "modern",
+"figures": {
+"sol61-low": 50.0,
+"terra61-medium": 35.0,
+"sol62-high": 25.0
+},
+"ceiling": 9.91,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 14.0,
+"value": 29.17308750843478,
+"mean": 3.3701133681352773
+},
+{
+"id": "b64",
+"segment": "modern",
+"figures": {
+"sol61-low": 90.0,
+"terra61-medium": 120.0,
+"sol62-high": 110.0
+},
+"ceiling": 152.98,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 88.09046689197179,
+"value": 88.09046689197179,
+"mean": 4.474441109972922
+},
+{
+"id": "b65",
+"segment": "modern",
+"figures": {
+"sol61-low": 60.0,
+"terra61-medium": 45.0,
+"sol62-high": 45.0
+},
+"ceiling": 11.46,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 39.932898757770886,
+"value": 39.932898757770886,
+"mean": 3.6916474270387303
+},
+{
+"id": "b66",
+"segment": "old",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 15.0,
+"sol62-high": 12.0
+},
+"ceiling": 38.22,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.512947976630603
+},
+{
+"id": "b67",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 15.0,
+"sol62-high": 10.0
+},
+"ceiling": 22.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.059615248701194,
+"mean": 2.566200519272737
+},
+{
+"id": "b68",
+"segment": "old",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 25.0,
+"sol62-high": 25.0
+},
+"ceiling": 33.23,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.268340964468713,
+"mean": 3.0089149601401988
+},
+{
+"id": "b69",
+"segment": "old",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": 9.0
+},
+"ceiling": 20.72,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.6104626948982315,
+"mean": 2.0271257436853736
+},
+{
+"id": "b70",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 40.0,
+"sol62-high": 70.0
+},
+"ceiling": 28.24,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 35.22017099471013,
+"value": 35.22017099471013,
+"mean": 3.560323598444281
+},
+{
+"id": "b71",
+"segment": "old",
+"figures": {
+"sol61-low": 60.0,
+"terra61-medium": 65.0,
+"sol62-high": 55.0
+},
+"ceiling": 89.2,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 45.27622547425697,
+"value": 45.27622547425697,
+"mean": 3.810120285700723
+},
+{
+"id": "b72",
+"segment": "old",
+"figures": {
+"sol61-low": 55.0,
+"terra61-medium": 55.0,
+"sol62-high": 50.0
+},
+"ceiling": 56.98,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 40.437544392265046,
+"value": 40.437544392265046,
+"mean": 3.6955041768022276
+},
+{
+"id": "b73",
+"segment": "old",
+"figures": {
+"sol61-low": 65.0,
+"terra61-medium": 75.0,
+"sol62-high": 75.0
+},
+"ceiling": 32.82,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 53.30542423344674,
+"value": 53.30542423344674,
+"mean": 3.971920597090648
+},
+{
+"id": "b74",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 55.0,
+"sol62-high": 60.0
+},
+"ceiling": 28.84,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 39.4345509146051,
+"value": 39.4345509146051,
+"mean": 3.6705503779252786
+},
+{
+"id": "b75",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 20.0,
+"sol62-high": 18.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.807091470968532,
+"mean": 2.7001110057324116
+},
+{
+"id": "b76",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 50.0,
+"sol62-high": 55.0
+},
+"ceiling": 70.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 37.03456184768834,
+"value": 37.03456184768834,
+"mean": 3.6146918731759037
+},
+{
+"id": "b77",
+"segment": "old",
+"figures": {
+"sol61-low": 275.0,
+"terra61-medium": 110.0,
+"sol62-high": 195.0
+},
+"ceiling": 111.96,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 131.66032355211678,
+"value": 131.66032355211678,
+"mean": 4.880569759768807
+},
+{
+"id": "b78",
+"segment": "old",
+"figures": {
+"sol61-low": 100.0,
+"terra61-medium": 85.0,
+"sol62-high": 50.0
+},
+"ceiling": 33.27,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 58.203482132543996,
+"value": 58.203482132543996,
+"mean": 4.064255995006451
+},
+{
+"id": "b79",
+"segment": "old",
+"figures": {
+"sol61-low": 85.0,
+"terra61-medium": 85.0,
+"sol62-high": 90.0
+},
+"ceiling": 320.89,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 64.3547295398453,
+"value": 64.3547295398453,
+"mean": 4.162663727812697
+},
+{
+"id": "b80",
+"segment": "old",
+"figures": {
+"sol61-low": 175.0,
+"terra61-medium": 150.0,
+"sol62-high": 110.0
+},
+"ceiling": 89.35,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 106.35011827397615,
+"value": 106.35011827397615,
+"mean": 4.664229685150001
+},
+{
+"id": "b81",
+"segment": "old",
+"figures": {
+"sol61-low": 250.0,
+"terra61-medium": 225.0,
+"sol62-high": 225.0
+},
+"ceiling": 125.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 167.1397446042603,
+"value": 167.1397446042603,
+"mean": 5.11841527880435
+},
+{
+"id": "b82",
+"segment": "old",
+"figures": {
+"sol61-low": 150.0,
+"terra61-medium": 140.0,
+"sol62-high": 145.0
+},
+"ceiling": 125.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 106.35011827397615,
+"value": 106.35011827397615,
+"mean": 4.672656071038083
+},
+{
+"id": "b83",
+"segment": "old",
+"figures": {
+"sol61-low": 225.0,
+"terra61-medium": 175.0,
+"sol62-high": 175.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder (none)"
+],
+"price": 140.1924438556145,
+"value": 140.1924438556145,
+"mean": 4.946838800843658
+},
+{
+"id": "b84",
+"segment": "old",
+"figures": {
+"sol61-low": 125.0,
+"terra61-medium": 120.0,
+"sol62-high": 115.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 89.2036961074926,
+"value": 89.2036961074926,
+"mean": 4.488374421573872
+},
+{
+"id": "b85",
+"segment": "old",
+"figures": {
+"sol61-low": 85.0,
+"terra61-medium": 85.0,
+"sol62-high": 85.0
+},
+"ceiling": 40.83,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 63.55160625900757,
+"value": 63.55160625900757,
+"mean": 4.147259184163117
+},
+{
+"id": "b86",
+"segment": "old",
+"figures": {
+"sol61-low": 65.0,
+"terra61-medium": 60.0,
+"sol62-high": 45.0
+},
+"ceiling": 127.95,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 43.05806046137725,
+"value": 43.05806046137725,
+"mean": 3.758374255790754
+},
+{
+"id": "b87",
+"segment": "old",
+"figures": {
+"sol61-low": 50.0,
+"terra61-medium": 65.0,
+"sol62-high": 55.0
+},
+"ceiling": 21.95,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 41.990068958616526,
+"value": 41.990068958616526,
+"mean": 3.7428044797221047
+},
+{
+"id": "b88",
+"segment": "old",
+"figures": {
+"sol61-low": 200.0,
+"terra61-medium": 225.0,
+"sol62-high": 150.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder (none)"
+],
+"price": 140.1924438556145,
+"value": 140.1924438556145,
+"mean": 4.9472616787126995
+},
+{
+"id": "b89",
+"segment": "old",
+"figures": {
+"sol61-low": 300.0,
+"terra61-medium": 300.0,
+"sol62-high": 275.0
+},
+"ceiling": 225.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 212.18005145885292,
+"value": 212.18005145885292,
+"mean": 5.357916594271011
+},
+{
+"id": "b90",
+"segment": "old",
+"figures": {
+"sol61-low": 600.0,
+"terra61-medium": 550.0,
+"sol62-high": 650.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder (none)"
+],
+"price": 423.3222770951817,
+"value": 423.3222770951817,
+"mean": 6.051998053000244
+},
+{
+"id": "b91",
+"segment": "isbn",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 4.0,
+"sol62-high": null
+},
+"ceiling": 3.69,
+"path": [
+"terra61-medium"
+],
+"price": 1.0,
+"value": 3.4499514762233647,
+"mean": 1.2337877506170951
+},
+{
+"id": "b92",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 9.98,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.028415050020255,
+"mean": 1.6139939614254637
+},
+{
+"id": "b93",
+"segment": "isbn",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 5.0,
+"sol62-high": null
+},
+"ceiling": 6.26,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 4.165067577468722,
+"mean": 1.42832969760705
+},
+{
+"id": "b94",
+"segment": "isbn",
+"figures": {
+"sol61-low": 6.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 6.17,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.028415050020255,
+"mean": 1.6139939614254637
+},
+{
+"id": "b95",
+"segment": "isbn",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 6.66,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.028415050020255,
+"mean": 1.6139939614254637
+},
+{
+"id": "b96",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": null
+},
+"ceiling": 5.48,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.20605999188115,
+"mean": 2.0999333925108816
+},
+{
+"id": "b97",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 7.0,
+"sol62-high": null
+},
+"ceiling": 8.48,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.883028374917586,
+"mean": 1.9330673629736903
+},
+{
+"id": "b98",
+"segment": "isbn",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 14.0,
+"sol62-high": null
+},
+"ceiling": 11.06,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.41740392432905,
+"mean": 2.3487057899264707
+},
+{
+"id": "b99",
+"segment": "isbn",
+"figures": {
+"sol61-low": 4.0,
+"terra61-medium": 3.0,
+"sol62-high": null
+},
+"ceiling": 6.01,
+"path": [
+"terra61-medium"
+],
+"price": 1.0,
+"value": 2.6171363979766986,
+"mean": 0.9640271510066054
+},
+{
+"id": "b100",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 7.0,
+"sol62-high": null
+},
+"ceiling": 4.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.14743748067523,
+"mean": 1.8212542583713727
+},
+{
+"id": "b101",
+"segment": "isbn",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 7.0,
+"sol62-high": null
+},
+"ceiling": 7.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 5.77330407732739,
+"mean": 1.754344148340028
+},
+{
+"id": "b102",
+"segment": "isbn",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 15.0,
+"sol62-high": null
+},
+"ceiling": 12.61,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.81736083944827,
+"mean": 2.380983264773077
+},
+{
+"id": "b103",
+"segment": "isbn",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 12.0,
+"sol62-high": null
+},
+"ceiling": 7.24,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.954063510533816,
+"mean": 2.3884013759580087
+},
+{
+"id": "b104",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 8.0,
+"sol62-high": null
+},
+"ceiling": 6.54,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.545816238438114,
+"mean": 1.8837252944911773
+},
+{
+"id": "b105",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 8.0,
+"sol62-high": null
+},
+"ceiling": 5.11,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.545816238438114,
+"mean": 1.8837252944911773
+},
+{
+"id": "b106",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": null
+},
+"ceiling": 7.59,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.20605999188115,
+"mean": 2.0999333925108816
+},
+{
+"id": "b107",
+"segment": "isbn",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 18.0,
+"sol62-high": null
+},
+"ceiling": 9.98,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.43982346813361,
+"mean": 2.669451248220204
+},
+{
+"id": "b108",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": null
+},
+"ceiling": 12.4,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.20605999188115,
+"mean": 2.0999333925108816
+},
+{
+"id": "b109",
+"segment": "isbn",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 20.0,
+"sol62-high": 18.0
+},
+"ceiling": 22.68,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 15.18370070890956,
+"mean": 2.7187428825684608
+},
+{
+"id": "b110",
+"segment": "isbn",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 18.0,
+"sol62-high": null
+},
+"ceiling": 11.19,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.43982346813361,
+"mean": 2.669451248220204
+},
+{
+"id": "b111",
+"segment": "isbn",
+"figures": {
+"sol61-low": 22.0,
+"terra61-medium": 20.0,
+"sol62-high": 21.0
+},
+"ceiling": 23.84,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 16.788393352662826,
+"mean": 2.8192952549322694
+},
+{
+"id": "b112",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 7.0,
+"sol62-high": null
+},
+"ceiling": 10.06,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.14743748067523,
+"mean": 1.8212542583713727
+},
+{
+"id": "b113",
+"segment": "isbn",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 20.0,
+"sol62-high": null
+},
+"ceiling": 13.42,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 15.18370070890956,
+"mean": 2.7187428825684608
+},
+{
+"id": "b114",
+"segment": "isbn",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 18.0
+},
+"ceiling": 13.57,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 19.765614745657103,
+"mean": 2.9877451854344157
+},
+{
+"id": "b115",
+"segment": "isbn",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 13.0,
+"sol62-high": null
+},
+"ceiling": 14.95,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.159015628321399,
+"mean": 2.314035277515965
+},
+{
+"id": "b116",
+"segment": "isbn",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 8.0,
+"sol62-high": null
+},
+"ceiling": 11.01,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.545816238438114,
+"mean": 1.8837252944911773
+},
+{
+"id": "b117",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 8.0,
+"sol62-high": 8.0
+},
+"ceiling": 39.55,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.329076391227817,
+"mean": 1.995538399093495
+},
+{
+"id": "b118",
+"segment": "isbn",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 15.0,
+"sol62-high": null
+},
+"ceiling": 10.48,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 5.0,
+"value": 11.811332099765156,
+"mean": 2.474660085450105
+},
+{
+"id": "b119",
+"segment": "isbn",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 18.0,
+"sol62-high": null
+},
+"ceiling": 10.43,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.224654052004896,
+"mean": 2.5780932897177236
+},
+{
+"id": "b120",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 14.0,
+"sol62-high": null
+},
+"ceiling": 5.44,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.540737345112197,
+"mean": 2.2573478314239894
+},
+{
+"id": "b121",
+"segment": "isbn",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.0,
+"sol62-high": null
+},
+"ceiling": 10.52,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.783400114365898,
+"mean": 2.27658827135569
+},
+{
+"id": "b122",
+"segment": "isbn",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 100.0,
+"sol62-high": 60.0
+},
+"ceiling": 42.02,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder"
+],
+"price": 50.061253007947876,
+"value": 50.061253007947876,
+"mean": 3.910991063720994
+},
+{
+"id": "b123",
+"segment": "isbn",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 30.0,
+"sol62-high": 28.0
+},
+"ceiling": 34.24,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 23.56489201327968,
+"mean": 3.1644000642792265
+},
+{
+"id": "b124",
+"segment": "isbn",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 55.0,
+"sol62-high": 30.0
+},
+"ceiling": 36.13,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 33.91795401682715,
+"value": 33.91795401682715,
+"mean": 3.523370984902432
+},
+{
+"id": "b125",
+"segment": "isbn",
+"figures": {
+"sol61-low": 22.0,
+"terra61-medium": 24.0,
+"sol62-high": 22.0
+},
+"ceiling": 17.46,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.33102290409534,
+"mean": 2.9045921752745993
+},
+{
+"id": "b126",
+"segment": "isbn",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 20.0,
+"sol62-high": 18.0
+},
+"ceiling": 12.35,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 7.0,
+"value": 15.569888770509538,
+"mean": 2.739418994581378
+},
+{
+"id": "b127",
+"segment": "isbn",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 40.0,
+"sol62-high": 28.0
+},
+"ceiling": 31.36,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 30.29313413129129,
+"value": 30.29313413129129,
+"mean": 3.4068827651040587
+},
+{
+"id": "b128",
+"segment": "isbn",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 30.0,
+"sol62-high": 27.0
+},
+"ceiling": 31.92,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 23.56489201327968,
+"mean": 3.1644000642792265
+},
+{
+"id": "b129",
+"segment": "isbn",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 23.0,
+"sol62-high": 21.0
+},
+"ceiling": 21.93,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 19.034808552128002,
+"mean": 2.948736114972567
+},
+{
+"id": "b130",
+"segment": "isbn",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 5.57,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.028415050020255,
+"mean": 1.6139939614254637
+},
+{
+"id": "b131",
+"segment": "isbn",
+"figures": {
+"sol61-low": 28.0,
+"terra61-medium": 30.0,
+"sol62-high": 28.0
+},
+"ceiling": 29.75,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 22.98039972161616,
+"mean": 3.1298290129942963
+},
+{
+"id": "b132",
+"segment": "isbn",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": 10.0
+},
+"ceiling": 17.79,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.20605999188115,
+"mean": 2.0999333925108816
+},
+{
+"id": "b133",
+"segment": "isbn",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 18.0,
+"sol62-high": 21.0
+},
+"ceiling": 15.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 15.18370070890956,
+"mean": 2.7222454530664573
+},
+{
+"id": "b134",
+"segment": "isbn",
+"figures": {
+"sol61-low": 16.0,
+"terra61-medium": 16.0,
+"sol62-high": 16.0
+},
+"ceiling": 19.68,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.896636068771292,
+"mean": 2.555328989395008
+},
+{
+"id": "b135",
+"segment": "isbn",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 8.0,
+"sol62-high": 8.0
+},
+"ceiling": 29.75,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.14743748067523,
+"mean": 1.816815184459832
+},
+{
+"id": "b136",
+"segment": "isbn",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 30.0,
+"sol62-high": 25.0
+},
+"ceiling": 16.2,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 21.581811255256085,
+"mean": 3.0730421057767447
+},
+{
+"id": "b137",
+"segment": "isbn",
+"figures": {
+"sol61-low": 24.0,
+"terra61-medium": 28.0,
+"sol62-high": 22.0
+},
+"ceiling": 26.94,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.524478888444705,
+"mean": 3.020309484830304
+},
+{
+"id": "b138",
+"segment": "isbn",
+"figures": {
+"sol61-low": 150.0,
+"terra61-medium": 160.0,
+"sol62-high": 165.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low",
+"bookfinder (none)"
+],
+"price": 128.3946839645994,
+"value": 128.3946839645994,
+"mean": 4.858206933830662
+},
+{
+"id": "b139",
+"segment": "isbn",
+"figures": {
+"sol61-low": 80.0,
+"terra61-medium": 75.0,
+"sol62-high": 70.0
+},
+"ceiling": 3.85,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 61.2018737533181,
+"value": 61.2018737533181,
+"mean": 4.116294928872314
+},
+{
+"id": "b140",
+"segment": "isbn",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 45.0,
+"sol62-high": 45.0
+},
+"ceiling": 70.16,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 38.45643520663536,
+"value": 38.45643520663536,
+"mean": 3.655500131725009
+},
+{
+"id": "b141",
+"segment": "isbn",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 55.0,
+"sol62-high": 40.0
+},
+"ceiling": 4.17,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 35.22017099471013,
+"value": 35.22017099471013,
+"mean": 3.5568513748903277
+},
+{
+"id": "b142",
+"segment": "isbn",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 18.0
+},
+"ceiling": 10.28,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 19.765614745657103,
+"mean": 2.9877451854344157
+},
+{
+"id": "b143",
+"segment": "modern",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 6.5,
+"sol62-high": null
+},
+"ceiling": 8.89,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 5.701255372515635,
+"mean": 1.7438683150959071
+},
+{
+"id": "b144",
+"segment": "modern",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 5.26,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.221471725748101,
+"mean": 1.6529069543738806
+},
+{
+"id": "b145",
+"segment": "modern",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 6.25,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.221471725748101,
+"mean": 1.6529069543738806
+},
+{
+"id": "b146",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 11.0,
+"sol62-high": null
+},
+"ceiling": 7.83,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.848268927918703,
+"mean": 2.1777248987181235
+},
+{
+"id": "b147",
+"segment": "modern",
+"figures": {
+"sol61-low": 6.0,
+"terra61-medium": 8.0,
+"sol62-high": null
+},
+"ceiling": 6.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.0707197290270365,
+"mean": 1.7994915182585438
+},
+{
+"id": "b148",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 8.0,
+"sol62-high": null
+},
+"ceiling": 14.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.797130720307132,
+"mean": 1.912264808460299
+},
+{
+"id": "b149",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 20.0,
+"sol62-high": 12.0
+},
+"ceiling": 21.79,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.43982346813361,
+"mean": 2.670805792665203
+},
+{
+"id": "b150",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 15.0,
+"sol62-high": null
+},
+"ceiling": 17.4,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.732390132565813,
+"mean": 2.6227912777759217
+},
+{
+"id": "b151",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 9.0,
+"sol62-high": null
+},
+"ceiling": 7.97,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.90265230415133,
+"mean": 2.0655684463035957
+},
+{
+"id": "b152",
+"segment": "modern",
+"figures": {
+"sol61-low": 5.0,
+"terra61-medium": 2.0,
+"sol62-high": null
+},
+"ceiling": 4.4,
+"path": [
+"terra61-medium"
+],
+"price": 1.0,
+"value": 1.9119560947181782,
+"mean": 0.6429893489303742
+},
+{
+"id": "b153",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 15.0,
+"sol62-high": null
+},
+"ceiling": 9.36,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.5100179875741664
+},
+{
+"id": "b154",
+"segment": "modern",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 5.0,
+"sol62-high": null
+},
+"ceiling": 6.22,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 4.965662285440841,
+"mean": 1.5972308348437347
+},
+{
+"id": "b155",
+"segment": "modern",
+"figures": {
+"sol61-low": 7.0,
+"terra61-medium": 7.0,
+"sol62-high": 7.0
+},
+"ceiling": 31.9,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 3.0,
+"value": 6.383456948531039,
+"mean": 1.8514282655191314
+},
+{
+"id": "b156",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 25.0,
+"sol62-high": 15.0
+},
+"ceiling": 19.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.33102290409534,
+"mean": 2.908295793679881
+},
+{
+"id": "b157",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 8.0,
+"sol62-high": null
+},
+"ceiling": 9.56,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 6.797130720307132,
+"mean": 1.912264808460299
+},
+{
+"id": "b158",
+"segment": "modern",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 40.0,
+"sol62-high": 40.0
+},
+"ceiling": 18.49,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 34.34658674718296,
+"value": 34.34658674718296,
+"mean": 3.5303483149579202
+},
+{
+"id": "b159",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 14.0,
+"sol62-high": null
+},
+"ceiling": 14.54,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 5.0,
+"value": 11.9605959240085,
+"mean": 2.4813119806730617
+},
+{
+"id": "b160",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 10.0,
+"sol62-high": null
+},
+"ceiling": 14.51,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.960087514252496,
+"mean": 2.1959265446398337
+},
+{
+"id": "b161",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.0,
+"sol62-high": 12.0
+},
+"ceiling": 28.46,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.90703627181524,
+"mean": 2.297827517084317
+},
+{
+"id": "b162",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 6.0,
+"sol62-high": null
+},
+"ceiling": 7.21,
+"path": [
+"terra61-medium"
+],
+"price": 2.0,
+"value": 5.221471725748101,
+"mean": 1.6529069543738806
+},
+{
+"id": "b163",
+"segment": "modern",
+"figures": {
+"sol61-low": 22.0,
+"terra61-medium": 28.0,
+"sol62-high": 20.0
+},
+"ceiling": 38.01,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.268340964468713,
+"mean": 3.0089983257623283
+},
+{
+"id": "b164",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 9.0,
+"sol62-high": null
+},
+"ceiling": 9.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.2376122219442145,
+"mean": 1.9780946866266678
+},
+{
+"id": "b165",
+"segment": "modern",
+"figures": {
+"sol61-low": 6.0,
+"terra61-medium": 7.0,
+"sol62-high": null
+},
+"ceiling": 6.53,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 2.0,
+"value": 5.630105808957398,
+"mean": 1.7248597577603466
+},
+{
+"id": "b166",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 15.0,
+"sol62-high": 85.0
+},
+"ceiling": 44.12,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.5100179875741664
+},
+{
+"id": "b167",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 14.0,
+"sol62-high": null
+},
+"ceiling": 10.23,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.81736083944827,
+"mean": 2.383983561677156
+},
+{
+"id": "b168",
+"segment": "modern",
+"figures": {
+"sol61-low": 8.0,
+"terra61-medium": 9.0,
+"sol62-high": null
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.2376122219442145,
+"mean": 1.9780946866266678
+},
+{
+"id": "b169",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 30.0,
+"sol62-high": 22.0
+},
+"ceiling": 21.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 22.13073131198465,
+"mean": 3.0976705258012913
+},
+{
+"id": "b170",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 15.0,
+"sol62-high": null
+},
+"ceiling": 12.04,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.5100179875741664
+},
+{
+"id": "b171",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 25.0,
+"sol62-high": 20.0
+},
+"ceiling": 16.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.33102290409534,
+"mean": 2.908295793679881
+},
+{
+"id": "b172",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 25.0,
+"sol62-high": 15.0
+},
+"ceiling": 34.49,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.33102290409534,
+"mean": 2.908295793679881
+},
+{
+"id": "b173",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 9.0,
+"sol62-high": null
+},
+"ceiling": 13.84,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.521116455418193,
+"mean": 2.137039711993281
+},
+{
+"id": "b174",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": null
+},
+"ceiling": 9.98,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.414776065939309,
+"mean": 2.1244552789501485
+},
+{
+"id": "b175",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 12.0,
+"sol62-high": null
+},
+"ceiling": 10.93,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.304093466928414,
+"mean": 2.2263562513946322
+},
+{
+"id": "b176",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 40.0,
+"sol62-high": 30.0
+},
+"ceiling": 72.7,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 13.0,
+"value": 27.743844647505924,
+"mean": 3.324062996654861
+},
+{
+"id": "b177",
+"segment": "modern",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 22.0
+},
+"ceiling": 23.24,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.01539954728131,
+"mean": 2.9957695533568085
+},
+{
+"id": "b178",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 38.0
+},
+"ceiling": 51.25,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 30.29313413129129,
+"value": 30.29313413129129,
+"mean": 3.4130949656034453
+},
+{
+"id": "b179",
+"segment": "modern",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 30.0,
+"sol62-high": 16.0
+},
+"ceiling": 17.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 19.51894716619852,
+"mean": 2.9688947416122944
+},
+{
+"id": "b180",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 25.0,
+"sol62-high": 15.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.33102290409534,
+"mean": 2.908295793679881
+},
+{
+"id": "b181",
+"segment": "modern",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 20.0,
+"sol62-high": 16.0
+},
+"ceiling": 19.39,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 15.569888770509538,
+"mean": 2.7422770583548886
+},
+{
+"id": "b182",
+"segment": "modern",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 45.0,
+"sol62-high": 45.0
+},
+"ceiling": 47.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 37.50258021207524,
+"value": 37.50258021207524,
+"mean": 3.6200157920791316
+},
+{
+"id": "b183",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 20.0,
+"sol62-high": 18.0
+},
+"ceiling": 14.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.224654052004896,
+"mean": 2.5833320329882756
+},
+{
+"id": "b184",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 15.0,
+"sol62-high": 10.0
+},
+"ceiling": 13.93,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 11.232673359007304,
+"mean": 2.422544227897239
+},
+{
+"id": "b185",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 10.0,
+"sol62-high": 8.0
+},
+"ceiling": 6.66,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.414776065939309,
+"mean": 2.1244552789501485
+},
+{
+"id": "b186",
+"segment": "modern",
+"figures": {
+"sol61-low": 9.0,
+"terra61-medium": 8.0,
+"sol62-high": 8.0
+},
+"ceiling": 16.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.058093955898598,
+"mean": 1.9584365436251567
+},
+{
+"id": "b187",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 30.0
+},
+"ceiling": 57.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 13.0,
+"value": 27.743844647505924,
+"mean": 3.3256287217407463
+},
+{
+"id": "b188",
+"segment": "modern",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 30.0,
+"sol62-high": 25.0
+},
+"ceiling": 14.93,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 10.0,
+"value": 21.0465063486295,
+"mean": 3.0471992439023143
+},
+{
+"id": "b189",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 45.0,
+"sol62-high": 40.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 33.494670464801196,
+"value": 33.494670464801196,
+"mean": 3.5066713838693997
+},
+{
+"id": "b190",
+"segment": "modern",
+"figures": {
+"sol61-low": 185.0,
+"terra61-medium": 30.0,
+"sol62-high": 27.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder (none)"
+],
+"price": 40.94856740542034,
+"value": 40.94856740542034,
+"mean": 3.706959286585265
+},
+{
+"id": "b191",
+"segment": "modern",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 25.0,
+"sol62-high": 20.0
+},
+"ceiling": 23.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 21.581811255256085,
+"mean": 3.067240819046494
+},
+{
+"id": "b192",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 20.0,
+"sol62-high": 10.0
+},
+"ceiling": 17.44,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.43982346813361,
+"mean": 2.670805792665203
+},
+{
+"id": "b193",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 30.0,
+"sol62-high": 25.0
+},
+"ceiling": 5.17,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 12.0,
+"value": 25.409088161328917,
+"mean": 3.229564604603655
+},
+{
+"id": "b194",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 15.0,
+"sol62-high": 16.0
+},
+"ceiling": 7.75,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.5100179875741664
+},
+{
+"id": "b195",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 20.0,
+"sol62-high": 16.0
+},
+"ceiling": 19.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.43982346813361,
+"mean": 2.670805792665203
+},
+{
+"id": "b196",
+"segment": "modern",
+"figures": {
+"sol61-low": 10.0,
+"terra61-medium": 9.0,
+"sol62-high": 10.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 3.0,
+"value": 7.90265230415133,
+"mean": 2.0655684463035957
+},
+{
+"id": "b197",
+"segment": "modern",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 20.0,
+"sol62-high": 22.0
+},
+"ceiling": 23.73,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 16.167665791218027,
+"mean": 2.783579082866958
+},
+{
+"id": "b198",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 25.0,
+"sol62-high": 22.0
+},
+"ceiling": 230.71,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 16.371982087187188,
+"mean": 2.795522503478125
+},
+{
+"id": "b199",
+"segment": "modern",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.0,
+"sol62-high": 10.0
+},
+"ceiling": 27.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.90703627181524,
+"mean": 2.297827517084317
+},
+{
+"id": "b200",
+"segment": "modern",
+"figures": {
+"sol61-low": 75.0,
+"terra61-medium": 50.0,
+"sol62-high": 45.0
+},
+"ceiling": 102.87,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 46.42779834095651,
+"value": 46.42779834095651,
+"mean": 3.8319356359892343
+},
+{
+"id": "b201",
+"segment": "modern",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 50.0,
+"sol62-high": 45.0
+},
+"ceiling": 149.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 40.437544392265046,
+"value": 40.437544392265046,
+"mean": 3.702997032516273
+},
+{
+"id": "b202",
+"segment": "modern",
+"figures": {
+"sol61-low": 100.0,
+"terra61-medium": 75.0,
+"sol62-high": 65.0
+},
+"ceiling": 37.24,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 56.75983084675511,
+"value": 56.75983084675511,
+"mean": 4.04038338787651
+},
+{
+"id": "b203",
+"segment": "modern",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 15.0,
+"sol62-high": 10.0
+},
+"ceiling": 22.75,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.5100179875741664
+},
+{
+"id": "b204",
+"segment": "modern",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 50.0,
+"sol62-high": 35.0
+},
+"ceiling": 13.85,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 35.22017099471013,
+"value": 35.22017099471013,
+"mean": 3.5547400234280295
+},
+{
+"id": "b205",
+"segment": "modern",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 30.0,
+"sol62-high": 28.0
+},
+"ceiling": 34.99,
+"path": [
+"terra61-medium",
+"sol61-low",
+"bookfinder"
+],
+"price": 12.0,
+"value": 25.73019145750767,
+"mean": 3.2474691779853204
+},
+{
+"id": "b206",
+"segment": "modern",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 45.0,
+"sol62-high": 35.0
+},
+"ceiling": 28.98,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 34.34658674718296,
+"value": 34.34658674718296,
+"mean": 3.541224650333562
+},
+{
+"id": "b207",
+"segment": "modern",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 18.0,
+"sol62-high": 17.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.622304432519945,
+"mean": 2.6833902257083353
+},
+{
+"id": "b208",
+"segment": "modern",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 80.0,
+"sol62-high": 55.0
+},
+"ceiling": 100.03,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 49.436507040618544,
+"value": 49.436507040618544,
+"mean": 3.8953468540069007
+},
+{
+"id": "b209",
+"segment": "modern",
+"figures": {
+"sol61-low": 250.0,
+"terra61-medium": 260.0,
+"sol62-high": 250.0
+},
+"ceiling": 160.0,
+"path": [
+"terra61-medium",
+"sol62-high",
+"bookfinder",
+"sol61-low"
+],
+"price": 187.13937446359185,
+"value": 187.13937446359185,
+"mean": 5.235922860141542
+},
+{
+"id": "b210",
+"segment": "old",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 22.0,
+"sol62-high": 20.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.524478888444705,
+"mean": 3.0273236151613396
+},
+{
+"id": "b211",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 24.0
+},
+"ceiling": 16.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.562678280292243,
+"mean": 2.9167638690304893
+},
+{
+"id": "b212",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 25.0,
+"sol62-high": 20.0
+},
+"ceiling": 15.5,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 16.578880397736402,
+"mean": 2.803980048569045
+},
+{
+"id": "b213",
+"segment": "old",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 12.0,
+"sol62-high": null
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.159015628321399,
+"mean": 2.3169278426842586
+},
+{
+"id": "b214",
+"segment": "old",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 15.0,
+"sol62-high": 15.0
+},
+"ceiling": 27.28,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.264806303548124,
+"mean": 2.512947976630603
+},
+{
+"id": "b215",
+"segment": "old",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 65.0,
+"sol62-high": 45.0
+},
+"ceiling": 182.95,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 33.07666933533312,
+"value": 33.07666933533312,
+"mean": 3.50011814531325
+},
+{
+"id": "b216",
+"segment": "old",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 15.0,
+"sol62-high": 12.0
+},
+"ceiling": 21.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 5.0,
+"value": 10.032234861471192,
+"mean": 2.308013065059449
+},
+{
+"id": "b217",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 15.0,
+"sol62-high": 14.0
+},
+"ceiling": 26.95,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.059615248701194,
+"mean": 2.566200519272737
+},
+{
+"id": "b218",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 30.0,
+"sol62-high": 25.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 20.01539954728131,
+"mean": 3.0016310564582214
+},
+{
+"id": "b219",
+"segment": "old",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.0,
+"sol62-high": 10.0
+},
+"ceiling": 12.21,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.07331919012409,
+"mean": 2.2041440222228177
+},
+{
+"id": "b220",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 30.0,
+"sol62-high": 12.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 8.0,
+"value": 17.876348994292858,
+"mean": 2.888847235996779
+},
+{
+"id": "b221",
+"segment": "old",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 30.0,
+"sol62-high": 28.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 22.13073131198465,
+"mean": 3.0937821475679317
+},
+{
+"id": "b222",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 35.0,
+"sol62-high": 30.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 21.581811255256085,
+"mean": 3.0733852410267364
+},
+{
+"id": "b223",
+"segment": "old",
+"figures": {
+"sol61-low": 18.0,
+"terra61-medium": 22.0,
+"sol62-high": 16.0
+},
+"ceiling": 11.99,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 7.0,
+"value": 14.807091470968532,
+"mean": 2.6912235235661806
+},
+{
+"id": "b224",
+"segment": "old",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 10.0,
+"sol62-high": 10.0
+},
+"ceiling": 49.88,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 8.309762765286601,
+"mean": 2.119276834795084
+},
+{
+"id": "b225",
+"segment": "old",
+"figures": {
+"sol61-low": 15.0,
+"terra61-medium": 20.0,
+"sol62-high": null
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 12.896636068771292,
+"mean": 2.554707371980567
+},
+{
+"id": "b226",
+"segment": "old",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 40.0,
+"sol62-high": 25.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 12.0,
+"value": 25.409088161328917,
+"mean": 3.233533082385222
+},
+{
+"id": "b227",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 45.0,
+"sol62-high": 35.0
+},
+"ceiling": 45.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 31.85370535861758,
+"value": 31.85370535861758,
+"mean": 3.457053277143851
+},
+{
+"id": "b228",
+"segment": "old",
+"figures": {
+"sol61-low": 20.0,
+"terra61-medium": 15.0,
+"sol62-high": 20.0
+},
+"ceiling": 41.21,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 6.0,
+"value": 13.059615248701194,
+"mean": 2.566200519272737
+},
+{
+"id": "b229",
+"segment": "old",
+"figures": {
+"sol61-low": 12.0,
+"terra61-medium": 12.0,
+"sol62-high": 12.0
+},
+"ceiling": 57.57,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 4.0,
+"value": 9.07331919012409,
+"mean": 2.2041440222228177
+},
+{
+"id": "b230",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 27.0,
+"sol62-high": 25.0
+},
+"ceiling": 29.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 19.275357907123027,
+"mean": 2.9525877574262784
+},
+{
+"id": "b231",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 55.0,
+"sol62-high": 25.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder (none)"
+],
+"price": 14.0,
+"value": 29.541757745603142,
+"mean": 3.3911189425206945
+},
+{
+"id": "b232",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 30.0,
+"sol62-high": 30.0
+},
+"ceiling": 34.56,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 12.0,
+"value": 25.409088161328917,
+"mean": 3.239185781319775
+},
+{
+"id": "b233",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 50.0,
+"sol62-high": 50.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 34.78063625525599,
+"value": 34.78063625525599,
+"mean": 3.545517961484602
+},
+{
+"id": "b234",
+"segment": "old",
+"figures": {
+"sol61-low": 30.0,
+"terra61-medium": 40.0,
+"sol62-high": 15.0
+},
+"ceiling": 18.0,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 10.0,
+"value": 20.783853714553604,
+"mean": 3.0389477358218415
+},
+{
+"id": "b235",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 15.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.562678280292243,
+"mean": 2.9167638690304893
+},
+{
+"id": "b236",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 30.0,
+"sol62-high": 25.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 12.0,
+"value": 25.409088161328917,
+"mean": 3.239185781319775
+},
+{
+"id": "b237",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 25.0
+},
+"ceiling": 24.94,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.562678280292243,
+"mean": 2.9167638690304893
+},
+{
+"id": "b238",
+"segment": "old",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 35.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 12.0,
+"value": 25.73019145750767,
+"mean": 3.243448969518317
+},
+{
+"id": "b239",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 35.0,
+"sol62-high": 40.0
+},
+"ceiling": 11.2,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 10.0,
+"value": 21.581811255256085,
+"mean": 3.0733852410267364
+},
+{
+"id": "b240",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 20.0
+},
+"ceiling": 133.24,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.562678280292243,
+"mean": 2.9167638690304893
+},
+{
+"id": "b241",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 55.0,
+"sol62-high": 55.0
+},
+"ceiling": 84.46,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 38.45643520663536,
+"value": 38.45643520663536,
+"mean": 3.647100277322413
+},
+{
+"id": "b242",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 20.0,
+"sol62-high": 20.0
+},
+"ceiling": 45.92,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 11.0,
+"value": 22.410404896727428,
+"mean": 3.1099808288747193
+},
+{
+"id": "b243",
+"segment": "old",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 35.0
+},
+"ceiling": 38.95,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 12.0,
+"value": 25.73019145750767,
+"mean": 3.243448969518317
+},
+{
+"id": "b244",
+"segment": "old",
+"figures": {
+"sol61-low": 90.0,
+"terra61-medium": 180.0,
+"sol62-high": 115.0
+},
+"ceiling": 34.83,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 90.33099357954575,
+"value": 90.33099357954575,
+"mean": 4.504956535091299
+},
+{
+"id": "b245",
+"segment": "old",
+"figures": {
+"sol61-low": 25.0,
+"terra61-medium": 25.0,
+"sol62-high": 30.0
+},
+"ceiling": 105.0,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 9.0,
+"value": 18.562678280292243,
+"mean": 2.9167638690304893
+},
+{
+"id": "b246",
+"segment": "old",
+"figures": {
+"sol61-low": 35.0,
+"terra61-medium": 35.0,
+"sol62-high": 25.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol61-low"
+],
+"price": 12.0,
+"value": 25.73019145750767,
+"mean": 3.243448969518317
+},
+{
+"id": "b247",
+"segment": "old",
+"figures": {
+"sol61-low": 60.0,
+"terra61-medium": 65.0,
+"sol62-high": 70.0
+},
+"ceiling": null,
+"path": [
+"terra61-medium",
+"sol62-high",
+"sol61-low"
+],
+"price": 48.21030760479141,
+"value": 48.21030760479141,
+"mean": 3.875114941452736
+},
+{
+"id": "b248",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 40.0,
+"sol62-high": 40.0
+},
+"ceiling": 34.09,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 30.29313413129129,
+"value": 30.29313413129129,
+"mean": 3.4108316153192075
+},
+{
+"id": "b249",
+"segment": "old",
+"figures": {
+"sol61-low": 45.0,
+"terra61-medium": 45.0,
+"sol62-high": 45.0
+},
+"ceiling": 66.75,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high"
+],
+"price": 33.91795401682715,
+"value": 33.91795401682715,
+"mean": 3.5247840593706505
+},
+{
+"id": "b250",
+"segment": "old",
+"figures": {
+"sol61-low": 40.0,
+"terra61-medium": 40.0,
+"sol62-high": 40.0
+},
+"ceiling": 22.75,
+"path": [
+"terra61-medium",
+"sol61-low",
+"sol62-high",
+"bookfinder"
+],
+"price": 14.0,
+"value": 29.541757745603142,
+"mean": 3.390677079922571
+}
+]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "@second-look/policy",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/policy.ts",
+    "./state": "./src/state.ts"
+  }
+}

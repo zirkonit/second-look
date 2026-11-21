@@ -1,0 +1,9 @@
+{
+  "name": "Second Look",
+  "short_name": "Second Look",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "start_url": "/",
+  "icons": []
+}
