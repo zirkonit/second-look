@@ -2,7 +2,7 @@ import { SqliteStore } from "../../../packages/db/src/sqlite-store.ts";
 import { loadPolicy } from "../../../packages/policy/src/policy.ts";
 import { runPricingPass, type PricerDeps } from "./cascade.ts";
 import { createOpenAiAppraiser } from "./sources/appraiser.ts";
-import { createBookfinder } from "./sources/bookfinder.ts";
+import { BOOKFINDER_MODEL, createBookfinder, modelAvailable } from "./sources/bookfinder.ts";
 
 const POLL_INTERVAL_MS = parseInt(process.env.PRICER_POLL_INTERVAL_MS ?? "5000", 10);
 
@@ -22,8 +22,12 @@ async function buildDeps(): Promise<PricerDeps> {
 
   let bookfinder = null;
   if (browserUseKey) {
+    // The browser agent's model. The policy's BookFinder figures were fitted on
+    // the default; BOOKFINDER_MODEL names another when that one cannot be run.
+    const model = process.env.BOOKFINDER_MODEL?.trim() || BOOKFINDER_MODEL;
     bookfinder = createBookfinder({
       apiKey: browserUseKey,
+      model: model as never,
       ...(process.env.BROWSER_USE_WORKSPACE_ID_V4 ? { workspaceId: process.env.BROWSER_USE_WORKSPACE_ID_V4 } : {})
     });
     // Fail loudly at boot rather than record every BookFinder call as a miss.
@@ -32,7 +36,15 @@ async function buildDeps(): Promise<PricerDeps> {
       console.error(`[pricer] BookFinder probe failed: ${probe.reason}. Check BROWSER_USE_API_KEY.`);
       process.exit(1);
     }
-    console.log("[pricer] BookFinder: ready");
+    const accepted = await modelAvailable({ apiKey: browserUseKey, model });
+    if (!accepted.ok) {
+      console.error(`[pricer] Browser Use will not run the BookFinder agent on '${model}': ${accepted.reason}. Set BOOKFINDER_MODEL.`);
+      process.exit(1);
+    }
+    console.log(
+      `[pricer] BookFinder: ready, agent model ${model}` +
+        (model === BOOKFINDER_MODEL ? "" : ` (not the benchmark's ${BOOKFINDER_MODEL}, which the policy was fitted on)`)
+    );
   } else {
     console.warn("[pricer] BROWSER_USE_API_KEY is not set: BookFinder will count as finding nothing.");
   }

@@ -16,6 +16,7 @@ corepack pnpm test               # node --test
 corepack pnpm build              # build the client
 corepack pnpm check              # tests + build
 corepack pnpm start              # everything on one port, serving the built client
+corepack pnpm price LIST.csv     # run the policy on a list of books (scripts/price-books.ts --help)
 corepack pnpm ios:run            # build and launch on the iOS Simulator
 ```
 

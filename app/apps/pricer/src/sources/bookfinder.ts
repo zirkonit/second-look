@@ -141,9 +141,32 @@ async function salvage(client: EventsReader, runId: string): Promise<string> {
   return [...lines.entries()].sort(([a], [b]) => a - b).map(([, l]) => l).join("\n");
 }
 
+/** The browser agent's model in the benchmark. The policy's BookFinder model is fitted to its readings. */
+export const BOOKFINDER_MODEL = "minimax-m3";
+
+/**
+ * Will Browser Use run an agent on this model for this account? The key can
+ * be valid while the model is not offered, and then every lookup fails at
+ * once. This asks for a run that does nothing and cancels it if it is
+ * accepted; a refused run costs nothing.
+ */
+export async function modelAvailable(config: { apiKey: string; model?: string }): Promise<{ ok: true } | { ok: false; reason: string }> {
+  const client = new BrowserUse({ apiKey: config.apiKey });
+  try {
+    const run = await client.runs.create({
+      task: "Reply with the single word OK and stop. Do not open any page.",
+      model: (config.model ?? BOOKFINDER_MODEL) as RunCreateRequest["model"]
+    });
+    await client.runs.cancel(run.id).catch(() => undefined);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, reason: err instanceof Error ? err.message : String(err) };
+  }
+}
+
 export function createBookfinder(config: BookfinderConfig): Bookfinder {
   const client = new BrowserUse({ apiKey: config.apiKey });
-  const model = config.model ?? "minimax-m3";
+  const model = config.model ?? BOOKFINDER_MODEL;
   const timeoutMs = config.timeoutMs ?? 20 * 60_000;
 
   return {

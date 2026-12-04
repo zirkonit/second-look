@@ -11,6 +11,7 @@
     "dev:pricer": "corepack pnpm --filter @second-look/pricer dev",
     "build": "corepack pnpm --filter @second-look/client build",
     "start": "node --experimental-strip-types --env-file-if-exists=.env scripts/start.ts",
+    "price": "node --experimental-strip-types --env-file-if-exists=.env scripts/price-books.ts",
     "ios:sync": "corepack pnpm --filter @second-look/client build && corepack pnpm --filter @second-look/client exec cap sync ios",
     "ios:run": "scripts/run-ios-sim.sh",
     "test": "node --experimental-strip-types --test tests/*.test.ts",

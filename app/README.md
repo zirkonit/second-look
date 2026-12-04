@@ -91,6 +91,22 @@ nothing and the policy carries on without it.
 Data lives in `.data/`: `second-look.sqlite` and the uploaded photographs.
 `SECOND_LOOK_DATA=/some/dir` points every service at another directory.
 
+## Pricing a list
+
+Books that come as catalogue fields and not as photographs (a spreadsheet,
+one book on the command line) go through the same cascade:
+
+    corepack pnpm price books.csv --limit 5
+    corepack pnpm price --title "The Egyptians" --author "Cyril Aldred" --year 1984 --lccn 83-50637
+    corepack pnpm price books.csv --bookfinder-only
+
+The list needs a `title` column and may have `book_id`, `author`, `year`,
+`isbn`, `lccn` and `signed`; no other column is read. Each settled book
+becomes one JSON line in `books.results.jsonl`: the verdict, the price, the
+value and its range, and what each source said. A run that is stopped
+resumes with the same command. `scripts/price-books.ts --help` lists the
+options.
+
 ## Hosting it
 
     corepack pnpm build && corepack pnpm start
@@ -111,7 +127,8 @@ machine with systemd and Caddy.
     packages/shared domain types, entry merge rules, schemas
     packages/db     SQLite store and job queue
     packages/prompts the page-reading prompt
-    scripts         start.ts (all services as one), the iOS simulator run
+    scripts         start.ts (all services as one), price-books.ts (a list
+                    of books through the policy), the iOS simulator run
     deploy          systemd unit, Caddyfile, hosting steps
     tests           node:test, no framework
 
