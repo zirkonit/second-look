@@ -17,7 +17,18 @@ export const bundleRegisterSchema = z.object({
   signed: z.boolean().default(false),
   bundleHash: z.string().min(1),
   finalizedAt: z.string().datetime(),
+  // When the phone saved the first photograph. Older clients do not send it.
+  firstPhotoAt: z.string().datetime().nullable().default(null),
   idempotencyKey: z.string().min(1)
+});
+
+// A phone reporting first-photograph times for books it uploaded before the
+// app sent them with the book.
+export const captureTimesSchema = z.object({
+  bundles: z.array(z.object({
+    bundleId: uuid,
+    firstPhotoAt: z.string().datetime()
+  })).max(2000)
 });
 
 export const imageUploadCompleteSchema = z.object({

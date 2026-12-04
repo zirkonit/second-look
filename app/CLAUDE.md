@@ -61,6 +61,12 @@ typechecks: TypeScript is stripped at run time, and Vite does not check types.
   prices at `heuristic`.
 - **Jobs are versioned.** A job carries the entry version it was queued for;
   a stale one is discarded and requeued, not applied.
+- **A book's times come from two clocks.** `finalizedAt` (the book was
+  closed) and `firstPhotoAt` (its first photograph was saved) are the
+  phone's; the server copy's `createdAt` is when the book arrived. On the
+  phone `createdAt` is the first photograph. A phone reports that moment
+  with the book, and once on start for books an older client uploaded
+  (`capture-times.ts`, `POST /v1/bundles/capture-times`).
 - **Capture is local-first.** The client saves photographs and bundle state
   locally before the UI acknowledges them; nothing on the shutter path waits
   on the network.

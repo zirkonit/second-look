@@ -146,6 +146,7 @@ export class MemoryApiRepository implements ApiRepository {
       signed: input.signed,
       createdAt: nowIso,
       finalizedAt: input.finalizedAt,
+      firstPhotoAt: input.firstPhotoAt ?? null,
       lastError: null,
       nextRetryAt: null,
       uploadAttempts: 0,

@@ -18,6 +18,21 @@ export interface RemoteSyncApi {
   fetchEntry(entryId: string): Promise<Entry>;
 }
 
+export interface CaptureTimeReport {
+  bundleId: string;
+  firstPhotoAt: string;
+}
+
+export interface CaptureTimesReply {
+  recorded: string[];
+  alreadyHad: string[];
+  skipped: string[];
+}
+
+export interface CaptureTimesApi {
+  reportCaptureTimes(bundles: CaptureTimeReport[]): Promise<CaptureTimesReply>;
+}
+
 export interface ReviewApi {
   fetchEntryImages(entryId: string): Promise<CaptureImage[]>;
   fetchEntryEvents(entryId: string): Promise<EntryEvent[]>;
@@ -55,7 +70,7 @@ export interface AccessState {
   signedIn: boolean;
 }
 
-export class HttpRemoteSyncApi implements RemoteSyncApi, ReviewApi {
+export class HttpRemoteSyncApi implements RemoteSyncApi, ReviewApi, CaptureTimesApi {
   readonly baseUrl: string;
   #token: string | null = storedToken();
   /** Called when the server turns a request away for want of a valid sign-in. */
@@ -171,8 +186,21 @@ export class HttpRemoteSyncApi implements RemoteSyncApi, ReviewApi {
         signed: bundle.signed,
         bundleHash: bundle.bundleHash,
         finalizedAt: bundle.finalizedAt,
+        // On the phone a book's record begins with its first photograph.
+        firstPhotoAt: bundle.createdAt,
         idempotencyKey: `bundle:${bundle.id}`
       })
+    }, 30_000);
+
+    return parseJsonOrThrow(response);
+  }
+
+  /** Tell the server when this phone saved the first photograph of books it has already sent. */
+  async reportCaptureTimes(bundles: CaptureTimeReport[]): Promise<CaptureTimesReply> {
+    const response = await this.#fetchWithTimeout(`${this.baseUrl}/v1/bundles/capture-times`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ bundles })
     }, 30_000);
 
     return parseJsonOrThrow(response);

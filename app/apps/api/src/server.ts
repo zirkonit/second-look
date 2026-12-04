@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { dirname, extname, resolve, sep } from "node:path";
 import {
   bundleRegisterSchema,
+  captureTimesSchema,
   finalizeRemoteSchema,
   imageUploadCompleteSchema,
   rerunSchema,
@@ -19,6 +20,7 @@ import {
   createOrReuseSessionCore,
   finalizeRemoteBundleCore,
   imageUploadCompleteCore,
+  recordCaptureTimesCore,
   registerBundleCore,
   rerunEntryCore,
   reviewEntryCore,
@@ -201,6 +203,12 @@ export function createApiServer(
       if (method === "POST" && url.pathname === "/v1/sessions") {
         const input = sessionCreateSchema.parse(await readJson(request));
         json(response, 200, await createOrReuseSessionCore(repository, input, nowIso));
+        return;
+      }
+
+      if (method === "POST" && url.pathname === "/v1/bundles/capture-times") {
+        const input = captureTimesSchema.parse(await readJson(request));
+        json(response, 200, await recordCaptureTimesCore(repository, input));
         return;
       }
 

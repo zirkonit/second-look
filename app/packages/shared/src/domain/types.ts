@@ -90,8 +90,20 @@ export interface CaptureBundle {
   status: BundleStatus;
   /** The volunteer marked this copy as signed by its author when photographing it. */
   signed: boolean;
+  /**
+   * On the phone: when the book's first photograph was saved. On the server:
+   * when the book reached it. The phone's moment is kept there as
+   * `firstPhotoAt`.
+   */
   createdAt: string;
+  /** When the volunteer closed the book, by the phone's clock. */
   finalizedAt: string | null;
+  /**
+   * Server copy only: when the phone saved the book's first photograph, by
+   * the phone's clock. From it to `finalizedAt` is the time the book spent
+   * in front of the camera. Null for a book whose phone never said.
+   */
+  firstPhotoAt?: string | null;
   lastError: string | null;
   nextRetryAt: string | null;
   uploadAttempts: number;

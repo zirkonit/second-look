@@ -21,6 +21,20 @@ export interface BundleRegisterInput {
   signed: boolean;
   bundleHash: string;
   finalizedAt: string;
+  firstPhotoAt?: string | null;
+}
+
+export interface CaptureTimesInput {
+  bundles: Array<{ bundleId: string; firstPhotoAt: string }>;
+}
+
+export interface CaptureTimesResult {
+  /** Books whose first-photograph time was stored by this request. */
+  recorded: string[];
+  /** Books that already had one; it was kept. */
+  alreadyHad: string[];
+  /** Books the server has never seen, or a time later than the book's closing. */
+  skipped: string[];
 }
 
 export interface ImageUploadCompleteInput {
@@ -85,6 +99,7 @@ export async function registerBundleCore(
     signed: input.signed,
     createdAt: nowIso,
     finalizedAt: input.finalizedAt,
+    firstPhotoAt: input.firstPhotoAt ?? null,
     lastError: null,
     nextRetryAt: null,
     uploadAttempts: 0,
@@ -97,6 +112,34 @@ export async function registerBundleCore(
     bundle: saved,
     uploadPrefix: `bundles/${saved.id}`
   };
+}
+
+/**
+ * A phone says when it saved the first photograph of books it has already
+ * uploaded. A book registered by a client that did not send that time has
+ * none; this fills it in and changes nothing else about the book. A time the
+ * server already has is kept.
+ */
+export async function recordCaptureTimesCore(
+  repository: ApiRepository,
+  input: CaptureTimesInput
+): Promise<CaptureTimesResult> {
+  const result: CaptureTimesResult = { recorded: [], alreadyHad: [], skipped: [] };
+  for (const { bundleId, firstPhotoAt } of input.bundles) {
+    const bundle = await repository.getBundle(bundleId);
+    if (!bundle) {
+      result.skipped.push(bundleId);
+    } else if (bundle.firstPhotoAt) {
+      result.alreadyHad.push(bundleId);
+    } else if (bundle.finalizedAt && Date.parse(firstPhotoAt) > Date.parse(bundle.finalizedAt)) {
+      // Both are the same phone's clock: a first photograph cannot follow the closing.
+      result.skipped.push(bundleId);
+    } else {
+      await repository.upsertBundle({ ...bundle, firstPhotoAt });
+      result.recorded.push(bundleId);
+    }
+  }
+  return result;
 }
 
 export async function imageUploadCompleteCore(

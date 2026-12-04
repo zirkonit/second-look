@@ -1,6 +1,7 @@
 import { startTransition, useEffect, useState } from "react";
 import { DEFAULT_LIBRARY_ID, LIBRARIES } from "../../../packages/shared/src/domain/libraries.ts";
 import { CaptureCoordinator } from "./domain/capture-store.ts";
+import { reportCaptureTimes } from "./domain/capture-times.ts";
 import { createNativeLocalPersistence } from "./domain/native-store.ts";
 import { HttpRemoteSyncApi } from "./domain/remote-api.ts";
 import { ForegroundSyncEngine } from "./domain/sync-core.ts";
@@ -64,6 +65,12 @@ export default function App() {
       .catch(() => { /* offline: find out on the first request that gets through */ });
     return () => { remoteApi.onSignedOut = null; };
   }, []);
+
+  useEffect(() => {
+    if (needsSignIn) return;
+    // Offline, or not signed in after all: the next start tries again.
+    void reportCaptureTimes(persistence, remoteApi).catch(() => {});
+  }, [needsSignIn]);
 
   useEffect(() => {
     void refresh();
