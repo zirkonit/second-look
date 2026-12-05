@@ -4,7 +4,7 @@ import type { CascadeState, CascadeStep } from "../../../../packages/policy/src/
 import type { CaptureCoordinator } from "../domain/capture-store.ts";
 import type { ReviewApi } from "../domain/remote-api.ts";
 import type { ForegroundSyncEngine } from "../domain/sync-core.ts";
-import { cents, dollars, sourceLabel, standingOf, type Standing } from "../domain/verdict.ts";
+import { cents, dollars, sourceLabel, standingOf, untitled, type Standing } from "../domain/verdict.ts";
 import { readCascade } from "../../../../packages/policy/src/state.ts";
 
 interface EntryDetailProps {
@@ -278,9 +278,14 @@ export function EntryDetail({ bundle, coordinator, reviewApi, syncEngine, onClos
 
   async function handleSave(approve: boolean): Promise<void> {
     if (!entry || !entryId) return;
+    const patch = editedPatch();
+    // A book with no title is never priced, so approving one would change nothing.
+    if (approve && !("title" in patch ? patch.title : entry.title)) {
+      showToast("Type the book's title first");
+      return;
+    }
     showToast(approve ? "Approving…" : "Saving…");
     try {
-      const patch = editedPatch();
       if (approve) {
         patch.reviewRequired = false;
         patch.status = "approved";
@@ -348,7 +353,7 @@ export function EntryDetail({ bundle, coordinator, reviewApi, syncEngine, onClos
   const cascade = entry ? readCascade(entry.sourceSummary) : null;
   const standing = standingOf(entry);
   const chip = statusChip(standing);
-  const title = entry?.title ?? "Reading the pages…";
+  const title = entry?.title ?? untitled(standing);
 
   return (
     <div className="bottom-sheet" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -455,7 +460,7 @@ export function EntryDetail({ bundle, coordinator, reviewApi, syncEngine, onClos
 
         {entry && entryId && (
           <div className="detail__actions">
-            {entry.reviewRequired ? (
+            {standing.kind === "review" ? (
               <button className="act-btn act-btn--primary" onClick={() => void handleSave(true)} type="button">
                 <CheckIcon /> Approve and price
               </button>

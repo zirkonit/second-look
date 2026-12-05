@@ -42,6 +42,9 @@ typechecks: TypeScript is stripped at run time, and Vite does not check types.
   price (`status: "unpriced"`), never one from the prior alone.
 - **A book is priced only once it is identified:** not under review, and its
   `identifier_enrich` job finished (an ISBN found there changes the segment).
+  A book with no title is never priced, so once its pages are read the phone
+  shows it as needing review whether or not the reader flagged it
+  (`standingOf` in `verdict.ts`).
 - **What the sources were told is part of the state.** `CascadeState.book`
   records the description (title, author, year, ISBN, LCCN, signed) the
   answers are about. If the entry no longer matches it, the cascade starts

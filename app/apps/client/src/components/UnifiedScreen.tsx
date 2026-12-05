@@ -6,7 +6,7 @@ import type { Snapshot } from "../domain/local-store.ts";
 import type { RemoteSyncApi, ReviewApi } from "../domain/remote-api.ts";
 import { resolveSelectedBundle } from "../domain/selected-bundle.ts";
 import type { ForegroundSyncEngine } from "../domain/sync-core.ts";
-import { standingBadge, standingOf, type Standing } from "../domain/verdict.ts";
+import { standingBadge, standingOf, untitled, type Standing } from "../domain/verdict.ts";
 import { CaptureControls } from "./CaptureControls.tsx";
 import { EntryDetail } from "./EntryDetail.tsx";
 import { SyncLogOverlay } from "./SyncLogOverlay.tsx";
@@ -264,7 +264,7 @@ export function UnifiedScreen({ coordinator, syncEngine, remoteApi, onRefresh, s
             const badge = cached
               ? standingBadge(cached.standing)
               : { text: uploading ? "uploading" : "reading", tone: uploading ? "idle" as const : "busy" as const };
-            const title = cached?.title ?? "Reading the pages…";
+            const title = cached?.title ?? (cached ? untitled(cached.standing) : "Reading the pages…");
 
             return (
               <div

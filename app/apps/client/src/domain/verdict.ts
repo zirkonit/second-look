@@ -31,11 +31,11 @@ export function sourceLabel(tier: string): string {
 }
 
 export function standingOf(entry: Pick<Entry, "status" | "reviewRequired" | "title" | "sourceSummary"> | null | undefined): Standing {
-  if (!entry || entry.status === "created" || entry.status === "extracting" || entry.title === null) {
-    return entry?.status === "failed" ? { kind: "failed" } : { kind: "reading" };
-  }
+  if (!entry || entry.status === "created" || entry.status === "extracting") return { kind: "reading" };
   if (entry.status === "failed") return { kind: "failed" };
-  if (entry.reviewRequired) return { kind: "review" };
+  // The pages have been read. A book the reader was unsure of, or found no
+  // title for, waits for a person: without a title it is never priced.
+  if (entry.reviewRequired || entry.title === null) return { kind: "review" };
   const state = readCascade(entry.sourceSummary);
   if (!state) return { kind: "queued" };
   if (state.status === "done" && state.verdict) {
@@ -46,6 +46,11 @@ export function standingOf(entry: Pick<Entry, "status" | "reviewRequired" | "tit
   return state.status === "waiting"
     ? { kind: "waiting", source, asked: state.steps.length }
     : { kind: "asking", source, asked: state.steps.length };
+}
+
+/** What to call a book that has no title: still being read, or read without one. */
+export function untitled(standing: Standing): string {
+  return standing.kind === "review" ? "No title could be read" : "Reading the pages…";
 }
 
 /** The short label on a feed row. */
