@@ -62,6 +62,28 @@ Edit `ACCESS_CODE` in `.env` and restart the service. Every phone is signed
 out and asks for the new code. Photographs taken meanwhile stay on the phones
 and upload after sign-in.
 
+## The Google Sheet (optional)
+
+The service can keep the record in a Google Sheet as well: the CSV export's
+columns, one row per book, updated within about 20 seconds of any change.
+
+1. In Google Cloud, make a service account with the Google Sheets API
+   enabled, and a JSON key for it. (An existing one will do.)
+2. Make an empty Google Sheet and share it with the service account's
+   address as an editor.
+3. Add to `.env`, then restart the service:
+
+        SECOND_LOOK_SHEET_ID=<the long id in the sheet's address>
+        GOOGLE_SHEETS_CLIENT_EMAIL=<client_email from the key>
+        GOOGLE_SHEETS_PRIVATE_KEY="<private_key from the key, with \n escapes>"
+
+`journalctl -u second-look` then shows "[sheets] N row(s) written". Rows
+are matched by `entry_id` and columns by their header, so the sheet can be
+sorted, filtered, and given columns of its own; the app writes only its own
+cells. A hand edit to one of those cells is overwritten when that book next
+changes, so correct books in the app, not the sheet. The app refuses to
+write into a sheet whose first row has headers but no `entry_id`.
+
 ## What this setup does not do
 
 - There are no accounts: everyone with the code can see and correct every

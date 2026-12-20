@@ -4,11 +4,12 @@
   "type": "module",
   "packageManager": "pnpm@9.15.0",
   "scripts": {
-    "dev": "corepack pnpm --parallel --filter @second-look/api --filter @second-look/worker --filter @second-look/pricer --filter @second-look/client dev",
+    "dev": "corepack pnpm --parallel --filter @second-look/api --filter @second-look/worker --filter @second-look/pricer --filter @second-look/sheets --filter @second-look/client dev",
     "dev:client": "corepack pnpm --filter @second-look/client dev",
     "dev:api": "corepack pnpm --filter @second-look/api dev",
     "dev:worker": "corepack pnpm --filter @second-look/worker dev",
     "dev:pricer": "corepack pnpm --filter @second-look/pricer dev",
+    "dev:sheets": "corepack pnpm --filter @second-look/sheets dev",
     "build": "corepack pnpm --filter @second-look/client build",
     "start": "node --experimental-strip-types --env-file-if-exists=.env scripts/start.ts",
     "price": "node --experimental-strip-types --env-file-if-exists=.env scripts/price-books.ts",

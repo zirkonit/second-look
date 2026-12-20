@@ -49,6 +49,8 @@ field the appraisers were given, or mark the copy signed, and the book is
 priced again; a correction that arrives while a book is being priced restarts
 it, so answers about two different descriptions are never mixed. The "CSV"
 button (`GET /v1/export.csv`) downloads the whole record as a spreadsheet.
+If a Google Sheet is configured, `apps/sheets` keeps the same record there,
+one row per book, rewritten within about 20 seconds of any change.
 
 ## The policy
 
@@ -123,6 +125,7 @@ machine with systemd and Caddy.
     apps/api        bare Node HTTP server: sign-in, uploads, entries, export
     apps/worker     job queue: read the pages, look up identifiers, file
     apps/pricer     the cascade (cascade.ts) and its sources
+    apps/sheets     optional mirror of the record into a Google Sheet
     packages/policy the exported policy, its evaluator, shared state types
     packages/shared domain types, entry merge rules, schemas
     packages/db     SQLite store and job queue
@@ -141,4 +144,4 @@ machine with systemd and Caddy.
   say who priced a book.
 - BookFinder answers in minutes. A book that needs it shows as waiting.
 - Each phone shows the books photographed on it. The whole record is the
-  CSV export.
+  CSV export, or the Google Sheet if one is configured.

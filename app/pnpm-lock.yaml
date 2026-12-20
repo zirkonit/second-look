@@ -57,6 +57,8 @@ importers:
 
   apps/pricer: {}
 
+  apps/sheets: {}
+
   apps/worker: {}
 
   packages/db: {}

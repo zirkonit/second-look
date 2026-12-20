@@ -1,6 +1,7 @@
 /**
- * Run Second Look as one service: the worker, the pricer, and the API, which
- * also serves the built client. One port (PORT, default 8787) is the whole
+ * Run Second Look as one service: the worker, the pricer, the API, which
+ * also serves the built client, and the Google Sheet mirror (idle unless
+ * configured). One port (PORT, default 8787) is the whole
  * app; put a TLS-terminating proxy in front of it (see deploy/).
  *
  *     corepack pnpm build && corepack pnpm start
@@ -14,7 +15,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const SERVICES = ["worker", "api", "pricer"] as const;
+const SERVICES = ["worker", "api", "pricer", "sheets"] as const;
 const RESTART_MS = 3000;
 
 if (!existsSync(resolve(ROOT, "apps/client/dist/index.html"))) {
