@@ -62,7 +62,7 @@ test("a list is priced by the app's own cascade, and a second run asks nothing a
   const batches: string[][] = [];
   const appraiser = fakeAppraiser({
     b1: { "terra61-medium": 5, "sol61-low": 5 },
-    b2: { "terra61-medium": 55, "sol61-low": 35, "sol62-high": 40 },
+    b2: { "terra61-medium": 120, "sol61-low": 90, "sol62-high": 100 },
     b3: { "terra61-medium": 75, "sol61-low": 80, "sol62-high": 70 }
   }, calls);
   const bookfinder = fakeBookfinder({ b2: { status: "priced", delivered: 4.17, item: 1.35, cheapest: 4.17 } }, batches);
@@ -84,8 +84,7 @@ test("a list is priced by the app's own cascade, and a second run asks nothing a
   assert.ok(valuable!.bookfinder_mismatch! > 0.95);
   // The signed copy: BookFinder was due, and was not asked.
   assert.equal(signed!.verdict, "set_aside");
-  assert.equal(signed!.asked.at(-1)!.source, "bookfinder");
-  assert.equal(signed!.asked.at(-1)!.skipped, true);
+  assert.equal(signed!.asked.find((a) => a.source === "bookfinder")!.skipped, true);
   assert.deepEqual(batches, [["b2"]]);
   assert.ok(Math.abs(summary.spent - progress.reduce((sum, r) => sum + r.api_cost, 0)) < 1e-9);
 

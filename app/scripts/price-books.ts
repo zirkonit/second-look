@@ -139,7 +139,7 @@ if (flag.has("--dry-run")) {
     const described = describeBook(entryFor(book, nowIso()));
     const segment = segmentOf({ isbn: described.isbn, year: described.year });
     const first = policy.next(segment, []);
-    console.log(`${book.id}: segment ${segment}; first asked: ${first.action === "ask" ? first.tier.name : "nothing"}`);
+    console.log(`${book.id}: segment ${segment}; first asked: ${first.action === "ask" ? first.tiers.map((t) => t.name).join(" + ") : "nothing"}`);
     console.log(`  BookFinder page: ${bookfinderUrl(described)}`);
     console.log(buildAppraisalPrompt(described).split("\n\n")[1]!.replace(/^/gm, "  | "));
   }

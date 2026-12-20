@@ -34,8 +34,14 @@ typechecks: TypeScript is stripped at run time, and Vite does not check types.
   refitting in `../policy` and re-exporting.
 - **`policy.ts` mirrors Python.** It reimplements `posterior()`, `replay()` and
   `price()` from `../policy/em_cascade.py`. `tests/policy-parity.test.ts` must
-  keep passing against `fixtures.json`; regenerate both files together with
-  `uv run ../policy/export_policy.py`.
+  keep passing against `fixtures.json`; regenerate both files together. The
+  policy in use is the timed one (FOPAL prices, error + API + 0.1¢ a second,
+  sources asked in batches): `uv run ../policy/timed_policy.py --app F-par`.
+  `uv run ../policy/export_policy.py` writes the earlier one-at-a-time policy.
+- **A step may ask several sources at once.** With `batches` in the policy
+  file, `policy.next()` returns `tiers`; the cascade asks those appraisers
+  concurrently, and when the step includes BookFinder, while its batch run is
+  under way. Answers are recorded before failures so that a back-off survives.
 - **An outage is not an answer.** A failed call backs off and is retried on a
   later pass (`retryDelayMs`); a source is recorded as having said nothing only
   after `MAX_FAILURES`. A book for which no source returned a figure gets no

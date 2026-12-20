@@ -33,10 +33,11 @@ function replay(book: FixtureBook): { path: string[]; observations: Observation[
   for (let step = 0; step < 10; step += 1) {
     const next = policy.next(book.segment, observations);
     if (next.action === "stop") break;
-    const value =
-      next.tier.kind === "bookfinder" ? book.ceiling ?? null : book.figures[next.tier.name] ?? null;
-    observations.push({ tier: next.tier.name, value });
-    path.push(next.tier.name + (value === null ? " (none)" : ""));
+    for (const tier of next.tiers) {
+      const value = tier.kind === "bookfinder" ? book.ceiling ?? null : book.figures[tier.name] ?? null;
+      observations.push({ tier: tier.name, value });
+      path.push(tier.name + (value === null ? " (none)" : ""));
+    }
   }
   return { path, observations };
 }
@@ -46,7 +47,7 @@ test("fixtures were exported with this policy file", () => {
   assert.equal(fixtures.books.length, policy.file.fittedOn);
 });
 
-test("the TypeScript policy reproduces the Python replay of every panel book", () => {
+test("the TypeScript policy reproduces the Python replay of every book it was fitted on", () => {
   for (const book of fixtures.books) {
     const { path, observations } = replay(book);
     assert.deepEqual(path, book.path, `${book.id}: path`);

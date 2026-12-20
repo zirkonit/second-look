@@ -11,6 +11,12 @@
  * books that need it wait and go together in batches, as in the benchmark
  * the policy was fitted on.
  *
+ * The policy may ask several sources at once (a timed policy charges for
+ * waiting as well as for money). Appraisers in one step are asked
+ * concurrently; when the step includes BookFinder, they are asked while the
+ * book's BookFinder run is under way, and their answers are recorded before
+ * BookFinder's.
+ *
  * One rule here is not the policy's own: BookFinder is never asked about a
  * copy a volunteer marked as signed. It lists ordinary copies. For the six
  * signed books of the benchmark that it found, it returned 5% to 41% of what
@@ -271,6 +277,64 @@ export async function runPricingPass(deps: PricerDeps, inFlight: Set<string> = n
   }
 
   /**
+   * Ask a set of appraisers about a book at once and record their answers in
+   * the tiers' order. "changed": the book was corrected meanwhile and the
+   * answers were dropped. "later": a call failed and the book backs off.
+   */
+  async function askAppraisers(entry: Entry, state: CascadeState, tiers: PolicyTier[]): Promise<"ok" | "later" | "changed"> {
+    if (tiers.length === 0) return "ok";
+    if (!deps.appraiser) {
+      for (const tier of tiers) await record(entry.id, state, nothing(tier, "No appraiser is configured"));
+      return "ok";
+    }
+    const appraiser = deps.appraiser;
+    if (state.status !== "waiting") {
+      state.status = "asking";
+      state.pending = tiers.map((t) => t.name).join(" + ");
+    }
+    await saveState(entry.id, state);
+    const answers = await Promise.allSettled(tiers.map((tier) => appraiser.appraise(entry, tier)));
+    if (await changedMeanwhile(entry.id, state)) return "changed";
+    // Answers first; then failures, so that recording an answer cannot clear a back-off.
+    for (const [i, tier] of tiers.entries()) {
+      const answer = answers[i]!;
+      if (answer.status !== "fulfilled") continue;
+      await record(entry.id, state, {
+        tier: tier.name,
+        value: answer.value.estimate,
+        cost: answer.value.cost,
+        seconds: answer.value.seconds,
+        note: answer.value.reasoning || null,
+        sources: answer.value.sources,
+        at: now().toISOString()
+      });
+    }
+    let backoff: string | null = null;
+    const givenUp: CascadeStep[] = [];
+    for (const [i, tier] of tiers.entries()) {
+      const answer = answers[i]!;
+      if (answer.status === "fulfilled") continue;
+      const message = answer.reason instanceof Error ? answer.reason.message : String(answer.reason);
+      const gone = failed(state, tier);
+      log(`[pricer] ${entry.title}: ${tier.name} failed (${state.failures[tier.name]}/${MAX_FAILURES}): ${message}`);
+      if (gone) givenUp.push(nothing(tier, `Failed ${MAX_FAILURES} times: ${message}`));
+      else if (backoff === null || state.retryAfter! > backoff) backoff = state.retryAfter;
+    }
+    for (const step of givenUp) await record(entry.id, state, step);
+    if (backoff !== null) {
+      state.status = "asking";
+      state.pending = null;
+      state.retryAfter = backoff;
+      await saveState(entry.id, state);
+      return "later";
+    }
+    return "ok";
+  }
+
+  /** Appraisers to ask while a book's BookFinder run is under way, by entry. */
+  const alongside = new Map<string, PolicyTier[]>();
+
+  /**
    * Carry one book forward until the policy stops, the book needs BookFinder
    * (returns "bookfinder"), or a call failed and should be retried on a later
    * pass (returns "later").
@@ -291,57 +355,46 @@ export async function runPricingPass(deps: PricerDeps, inFlight: Set<string> = n
         await finish(entryId, state);
         return "done";
       }
-      const tier = next.tier;
+      const bookfinderTier = next.tiers.find((t) => t.kind === "bookfinder");
+      const appraisers = next.tiers.filter((t) => t.kind !== "bookfinder");
 
-      if (tier.kind === "bookfinder") {
+      if (bookfinderTier) {
         if (entry.signed === true) {
           await record(entryId, state, {
-            ...nothing(tier, "Not asked: BookFinder lists ordinary copies, and this one is signed"),
+            ...nothing(bookfinderTier, "Not asked: BookFinder lists ordinary copies, and this one is signed"),
             skipped: true
           });
-          continue;
+        } else if (!deps.bookfinder) {
+          await record(entryId, state, nothing(bookfinderTier, "BookFinder is not configured"));
+        } else {
+          state.status = "waiting";
+          state.pending = bookfinderTier.name;
+          await saveState(entryId, state);
+          if (appraisers.length > 0) alongside.set(entryId, appraisers);
+          return "bookfinder";
         }
-        if (!deps.bookfinder) {
-          await record(entryId, state, nothing(tier, "BookFinder is not configured"));
-          continue;
-        }
-        state.status = "waiting";
-        state.pending = tier.name;
-        await saveState(entryId, state);
-        return "bookfinder";
       }
 
-      if (!deps.appraiser) {
-        await record(entryId, state, nothing(tier, "No appraiser is configured"));
-        continue;
-      }
-      state.status = "asking";
-      state.pending = tier.name;
-      await saveState(entryId, state);
-      try {
-        const answer = await deps.appraiser.appraise(entry, tier);
-        if (await changedMeanwhile(entryId, state)) continue;
-        await record(entryId, state, {
-          tier: tier.name,
-          value: answer.estimate,
-          cost: answer.cost,
-          seconds: answer.seconds,
-          note: answer.reasoning || null,
-          sources: answer.sources,
-          at: now().toISOString()
-        });
-      } catch (err) {
-        const message = err instanceof Error ? err.message : String(err);
-        const givenUp = failed(state, tier);
-        log(`[pricer] ${entry.title}: ${tier.name} failed (${state.failures[tier.name]}/${MAX_FAILURES}): ${message}`);
-        if (givenUp) {
-          await record(entryId, state, nothing(tier, `Failed ${MAX_FAILURES} times: ${message}`));
-          continue;
-        }
-        await saveState(entryId, state);
-        return "later";
-      }
+      const outcome = await askAppraisers(entry, state, appraisers);
+      if (outcome === "later") return "later";
     }
+  }
+
+  /** The appraisers a book's step asks alongside BookFinder. False when one failed and the book backs off. */
+  async function askAlongside(entryId: string): Promise<boolean> {
+    const tiers = alongside.get(entryId);
+    alongside.delete(entryId);
+    if (!tiers) return true;
+    const entry = await repository.getEntry(entryId);
+    const state = readCascade(entry?.sourceSummary);
+    if (!entry || !state) return true;
+    const outcome = await askAppraisers(entry, state, tiers);
+    if (outcome === "ok") {
+      state.status = "waiting";
+      state.pending = "bookfinder";
+      await saveState(entryId, state);
+    }
+    return outcome !== "later";
   }
 
   async function bookfinderRound(waiting: string[]): Promise<string[]> {
@@ -351,15 +404,18 @@ export async function runPricingPass(deps: PricerDeps, inFlight: Set<string> = n
     const resume: string[] = [];
     await mapLimit(batches, BOOKFINDER_CONCURRENCY, async (batch) => {
       const entries = (await Promise.all(batch.map((id) => repository.getEntry(id)))).filter((e): e is Entry => e !== null);
-      const results = await bookfinder.lookupBatch(entries);
-      for (const entry of entries) {
+      const [results, ...ready] = await Promise.all([
+        bookfinder.lookupBatch(entries),
+        ...entries.map((entry) => askAlongside(entry.id))
+      ]);
+      for (const [i, entry] of entries.entries()) {
         const state = readCascade((await repository.getEntry(entry.id))?.sourceSummary);
         if (!state) continue;
         if (await changedMeanwhile(entry.id, state)) {
           resume.push(entry.id); // priced again from the start
           continue;
         }
-        const tier = policy.tier(state.segment, state.pending ?? "bookfinder");
+        const tier = policy.tier(state.segment, "bookfinder");
         const lookup: BookfinderLookup = results.get(entry.id) ?? {
           status: "failed", delivered: null, item: null, cheapest: null, cost: 0, seconds: 0, line: null, error: "no result for this book"
         };
@@ -389,7 +445,7 @@ export async function runPricingPass(deps: PricerDeps, inFlight: Set<string> = n
             at: now().toISOString()
           });
         }
-        resume.push(entry.id);
+        if (ready[i]) resume.push(entry.id); // else an appraiser asked alongside failed: a later pass goes on
       }
     });
     return resume;

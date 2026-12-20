@@ -6,11 +6,13 @@
  * source's bias and spread, BookFinder's gap model, and the action table of
  * the optimal-stopping problem. This module turns the figures a book has
  * collected so far into (a) the posterior over its value and (b) the next
- * action: stop, or ask one more source.
+ * action: stop, or ask one more source, or (in a file with `batches`) a set
+ * of sources at once.
  *
  * It mirrors `posterior()`, `replay()` and `price()` in
- * `policy/em_cascade.py`; `tests/policy-parity.test.ts` checks that it
- * reproduces the Python replay of every panel book.
+ * `policy/em_cascade.py` (and the batch replay of `policy/timed_policy.py`);
+ * `tests/policy-parity.test.ts` checks that it reproduces the Python replay
+ * of every book the policy was fitted on.
  */
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -41,8 +43,14 @@ export interface PolicySegment {
   ceiling: { sc: number; sd: number; piBad: number };
   /** Mask bit recording that BookFinder returned a figure. */
   hitBit: number;
-  /** mask -> action at each point of the mean grid (-1 stops). */
+  /**
+   * mask -> action at each point of the mean grid. Without `batches`: the
+   * index of the one tier to ask, -1 to stop. With `batches`: a bitmask of
+   * the tiers to ask together, 0 to stop.
+   */
   actions: Record<string, number[]>;
+  /** Expected seconds of each batch (timed policies only). */
+  batchSeconds?: Record<string, number>;
 }
 
 export interface PolicyFile {
@@ -51,6 +59,10 @@ export interface PolicyFile {
   fittedOn: number;
   menu: string[];
   threshold: number;
+  /** Actions are sets of sources asked together (policy/timed_policy.py). */
+  batches?: boolean;
+  /** Dollars charged per second waited when the policy was solved. */
+  secondsWeight?: number;
   badDensity: number;
   grid: { lo: number; hi: number; n: number };
   meanGrid: { lo: number; hi: number; n: number };
@@ -63,7 +75,8 @@ export interface Observation {
   value: number | null;
 }
 
-export type NextAction = { action: "stop" } | { action: "ask"; tier: PolicyTier };
+/** Stop, or ask `tiers` together (one tier unless the policy asks in batches); `tier` is the first of them. */
+export type NextAction = { action: "stop" } | { action: "ask"; tier: PolicyTier; tiers: PolicyTier[] };
 
 export interface Verdict {
   /** "shelf": price it and shelve it. "set_aside": worth the threshold or more. */
@@ -201,7 +214,7 @@ export class CascadePolicy {
     return mask;
   }
 
-  /** Stop, or the next source to ask, given everything returned so far. */
+  /** Stop, or the next source (or sources, asked together) to ask, given everything returned so far. */
   next(id: SegmentId, observations: Observation[]): NextAction {
     const seg = this.segment(id);
     const mask = this.#mask(seg, observations);
@@ -211,8 +224,13 @@ export class CascadePolicy {
     const raw = Math.round((mean - this.#meanLo) / this.#meanStep);
     const index = Math.min(Math.max(raw, 0), this.#meanN - 1);
     const action = table[index]!;
+    if (this.file.batches) {
+      if (action === 0) return { action: "stop" };
+      const tiers = seg.tiers.filter((_, j) => (action >> j) & 1);
+      return { action: "ask", tier: tiers[0]!, tiers };
+    }
     if (action < 0) return { action: "stop" };
-    return { action: "ask", tier: seg.tiers[action]! };
+    return { action: "ask", tier: seg.tiers[action]!, tiers: [seg.tiers[action]!] };
   }
 
   /** FOPAL's rule: under the threshold, half the value in whole dollars (at least $1); from it, the value. */

@@ -89,22 +89,25 @@ test("a cheap book stops after the two cheap appraisers and is shelved at half i
   assert.equal(calls.length, 2);
 });
 
-test("a valuable book goes on to Sol 6.2 and BookFinder, and a mismatched cheap listing does not drag it down", async () => {
+test("a valuable book goes on to Sol 6.2 and BookFinder together, and a mismatched cheap listing does not drag it down", async () => {
   const repo = new FakeRepo();
   repo.add("signed", { title: "An Elementary Introduction to the Wolfram Language", isbn13: "9781944183059" });
   const batches: string[][] = [];
+  const calls: string[] = [];
   await runPricingPass(deps(
     repo,
-    fakeAppraiser({ signed: { "terra61-medium": 55, "sol61-low": 35, "sol62-high": 40 } }),
+    fakeAppraiser({ signed: { "terra61-medium": 120, "sol61-low": 90, "sol62-high": 100 } }, calls),
     fakeBookfinder({ signed: { status: "priced", delivered: 4.17, item: 1.35, cheapest: 4.17 } }, batches)
   ));
   const entry = repo.entries.get("signed")!;
   const state = readCascade(entry.sourceSummary)!;
+  // The two cheap appraisers at once, then Sol 6.2 high while BookFinder runs; its answer is recorded first.
+  assert.deepEqual(calls, ["signed:terra61-medium", "signed:sol61-low", "signed:sol62-high"]);
   assert.deepEqual(state.steps.map((s) => s.tier), ["terra61-medium", "sol61-low", "sol62-high", "bookfinder"]);
   assert.deepEqual(batches, [["signed"]]);
   assert.equal(state.verdict!.kind, "set_aside");
   assert.equal(entry.priceSource, "second_look:set_aside");
-  assert.ok(entry.price! >= 30 && entry.price! <= 45, `price ${entry.price}`);
+  assert.ok(entry.price! >= 70 && entry.price! <= 130, `price ${entry.price}`);
   assert.ok(state.verdict!.mismatch! > 0.95);
   assert.equal(Number.isInteger(entry.price), true);
 });
@@ -156,7 +159,8 @@ test("a book corrected while it is being priced is priced again from the start",
   };
   await runPricingPass(deps(repo, appraiser, fakeBookfinder({})));
 
-  assert.deepEqual(calls.slice(0, 2), ["terra61-medium:plain", "terra61-medium:signed"]);
+  // Terra and Sol 6.1 are asked together; both answers about the plain copy are dropped.
+  assert.deepEqual(calls.slice(0, 4), ["terra61-medium:plain", "sol61-low:plain", "terra61-medium:signed", "sol61-low:signed"]);
   const state = readCascade(repo.entries.get("c")!.sourceSummary)!;
   // The answer about the plain copy ($8) was dropped, not mixed in.
   assert.ok(state.steps.every((step) => step.value !== 8));
@@ -169,7 +173,7 @@ test("a book corrected while it is being priced is priced again from the start",
 test("books that need BookFinder go to it together, in one run", async () => {
   const repo = new FakeRepo();
   for (const id of ["a", "b", "c"]) repo.add(id, { title: `Valuable ${id}`, isbn13: "9781944183059" });
-  const figures = { "terra61-medium": 60, "sol61-low": 55, "sol62-high": 58 };
+  const figures = { "terra61-medium": 120, "sol61-low": 90, "sol62-high": 100 };
   const batches: string[][] = [];
   await runPricingPass(deps(
     repo,
@@ -185,11 +189,13 @@ test("books that need BookFinder go to it together, in one run", async () => {
 test("without a BookFinder key the policy carries on as if it had found nothing", async () => {
   const repo = new FakeRepo();
   repo.add("v", { title: "Valuable", isbn13: "9781944183059" });
-  await runPricingPass(deps(repo, fakeAppraiser({ v: { "terra61-medium": 60, "sol61-low": 55, "sol62-high": 58 } }), null));
+  await runPricingPass(deps(repo, fakeAppraiser({ v: { "terra61-medium": 120, "sol61-low": 90, "sol62-high": 100 } }), null));
   const state = readCascade(repo.entries.get("v")!.sourceSummary)!;
   assert.equal(state.status, "done");
-  assert.equal(state.steps.at(-1)!.tier, "bookfinder");
-  assert.equal(state.steps.at(-1)!.value, null);
+  const bookfinder = state.steps.find((step) => step.tier === "bookfinder")!;
+  assert.equal(bookfinder.value, null);
+  assert.equal(bookfinder.note, "BookFinder is not configured");
+  assert.ok(state.steps.some((step) => step.tier === "sol62-high" && step.value === 100), "the appraiser asked with it still is");
   assert.equal(state.verdict!.kind, "set_aside");
 });
 
@@ -205,12 +211,13 @@ test("an outage is not an answer: the book backs off and is asked again later", 
   assert.equal(first.failures, 1);
   assert.equal(first.finished, 0);
   assert.equal(repo.entries.get("x")!.priceCheckedAt, null);
-  assert.equal(readCascade(repo.entries.get("x")!.sourceSummary)!.steps.length, 0);
+  // Sol 6.1, asked alongside, answered and is kept; the failed call is not an answer.
+  assert.deepEqual(readCascade(repo.entries.get("x")!.sourceSummary)!.steps.map((s) => s.tier), ["sol61-low"]);
 
   // Ten seconds later the book is still backing off: nothing is asked.
   clock += 10_000;
   assert.equal((await runPricingPass(at(down))).books, 0);
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
 
   // After the back-off the provider has recovered, and the book is priced normally.
   clock += retryDelayMs(1);
@@ -218,7 +225,7 @@ test("an outage is not an answer: the book backs off and is asked again later", 
   const state = readCascade(repo.entries.get("x")!.sourceSummary)!;
   assert.equal(state.status, "done");
   assert.equal(state.segment, "modern");
-  assert.equal(state.steps[0]!.value, 3);
+  assert.equal(state.steps.find((s) => s.tier === "terra61-medium")!.value, 3);
 });
 
 test("a source that keeps failing is given up on, and the others still price the book", async () => {
@@ -231,9 +238,8 @@ test("a source that keeps failing is given up on, and the others still price the
     clock += retryDelayMs(i) + 1;
   }
   const state = readCascade(repo.entries.get("y")!.sourceSummary)!;
-  assert.equal(state.steps[0]!.tier, "terra61-medium");
-  assert.equal(state.steps[0]!.value, null);
-  assert.equal(state.steps[1]!.value, 6);
+  assert.equal(state.steps.find((s) => s.tier === "terra61-medium")!.value, null);
+  assert.equal(state.steps.find((s) => s.tier === "sol61-low")!.value, 6);
   assert.equal(state.status, "done");
   assert.ok(repo.entries.get("y")!.price !== null);
 });
@@ -324,11 +330,15 @@ test("a book photographed while another waits on BookFinder is priced without wa
       return new Map(entries.map((e) => [e.id, { status: "not_found" as const, delivered: null, item: null, cheapest: null, cost: 0.07, seconds: 300, line: null, error: null }]));
     }
   };
-  const appraiser = fakeAppraiser({ slow: { "terra61-medium": 60, "sol61-low": 55, "sol62-high": 58 }, quick: { "terra61-medium": 3 } });
+  const calls: string[] = [];
+  const appraiser = fakeAppraiser({ slow: { "terra61-medium": 120, "sol61-low": 90, "sol62-high": 100 }, quick: { "terra61-medium": 3 } }, calls);
   const inFlight = new Set<string>();
   const first = runPricingPass(deps(repo, appraiser, bookfinder), inFlight);
   await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(readCascade(repo.entries.get("slow")!.sourceSummary)!.status, "waiting");
+  // Sol 6.2 high, in the same step as BookFinder, was asked while BookFinder runs, and its answer is kept.
+  assert.ok(calls.includes("slow:sol62-high"));
+  assert.ok(readCascade(repo.entries.get("slow")!.sourceSummary)!.steps.some((s) => s.tier === "sol62-high" && s.value === 100));
 
   // A second book arrives; a second pass prices it while the first is still waiting.
   repo.add("quick", { title: "Cheap", publicationYear: 1984 });

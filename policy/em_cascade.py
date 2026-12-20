@@ -22,7 +22,8 @@ tiers that cascade wants -- with checks for structural defects.
    books have no BookFinder result at all.
 
 4. Loss |p(x) - p(V)| with p(x) = max(1, floor(x/2)) below $30, x from $30;
-   the best price is p(posterior median).
+   the best price is p(posterior median). --price-rule exact makes p(x) = x
+   at every price (set_rule); exact_policy.py refits and scores that policy.
 
 5. Cascade: backward induction over subsets of a menu (state = tiers run,
    posterior mean). The menu is chosen greedily by the optimal policy's
@@ -95,8 +96,26 @@ CEIL_SIGMAS = np.geomspace(0.03, 2.0, 160)
 SHIFTS = np.linspace(-1.5, 1.5, 301)
 
 
-def price(x):
+RULE = "fopal"  # what a price is: "fopal" or "exact" (set_rule)
+
+
+def set_rule(rule: str) -> None:
+    """Choose what the policy is asked to predict.
+
+    fopal: FOPAL's price, half the value in whole dollars below $30 (at
+           least $1) and the value itself from $30.
+    exact: the value itself at every price.
+    The stopping problem, the replays and the scoring all read it through
+    price(). The EM fit does not depend on it."""
+    global RULE
+    assert rule in ("fopal", "exact"), rule
+    RULE = rule
+
+
+def price(x, rule: str | None = None):
     x = np.asarray(x, dtype=float)
+    if (rule or RULE) == "exact":
+        return x
     return np.where(x < THRESHOLD, np.maximum(1.0, np.floor(x / 2)), x)
 
 
@@ -461,12 +480,12 @@ class Tier:
     hit: float = 1.0  # chance the tier returns a usable figure; BookFinder misses some books
 
 
-_STOP: dict[float, np.ndarray] = {}
+_STOP: dict[tuple[str, float], np.ndarray] = {}
 
 
 def stop_loss(s: float) -> np.ndarray:
     """E|p(e^m) - p(V)| for log V ~ N(m, s^2), at every m in M."""
-    key = round(s, 5)
+    key = (RULE, round(s, 5))
     if key not in _STOP:
         y = price(np.exp(M))[:, None]
         v = np.exp(M[:, None] + s * Z[None, :])
@@ -675,8 +694,9 @@ def median(q: np.ndarray) -> float:
     return math.exp(GRID[np.searchsorted(np.cumsum(q), 0.5)])
 
 
-def expected_loss(y: float, truth: np.ndarray) -> float:
-    return float(truth @ np.abs(y - price(np.exp(GRID))))
+def expected_loss(y: float, truth: np.ndarray, rule: str | None = None) -> float:
+    """Expected |y - p(V)| under a referee's posterior; y is already a price."""
+    return float(truth @ np.abs(y - price(np.exp(GRID), rule)))
 
 
 # ---------------------------------------------------------------------------
@@ -1176,8 +1196,11 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 4))
     ap.add_argument("--folds", type=int, default=0,
                     help="k-fold cross-validation instead of leave-one-out (k EM fits instead of one per book)")
+    ap.add_argument("--price-rule", choices=["fopal", "exact"], default="fopal",
+                    help="what the policy predicts: FOPAL's price (default) or the value itself at every price")
     ap.add_argument("--out", default=str(HERE / "report.md"))
     args = ap.parse_args()
+    set_rule(args.price_rule)
     o = Opts(args.anchor, args.anchor_sd, args.gap, args.rho, not args.pooled, args.k_seg)
 
     d = load(args.sample)
@@ -1194,7 +1217,8 @@ def main() -> None:
               f"the pooled value by {o.k_seg:g} pseudo-books. " if o.segments else "One set of source parameters "
               "for every book (--pooled). ")
            + 
-           f"Loss |p(estimate) − p(V)|, p(x) = max(1, ⌊x/2⌋) below ${THRESHOLD:.0f}, x above. "
+           (f"Loss |p(estimate) − p(V)|, p(x) = max(1, ⌊x/2⌋) below ${THRESHOLD:.0f}, x above. "
+              if RULE == "fopal" else "Loss |estimate − V|, the value itself at every price (--price-rule exact). ") +
            f"Averages weight the panel to the {sum(d.weight.values()):.0f}-book library.", ""]
 
     L += ["## Latent values", "",
@@ -1242,7 +1266,7 @@ def main() -> None:
         groups = [order[i::args.folds] for i in range(args.folds)]
     else:
         groups = [[b] for b in d.books]
-    with ProcessPoolExecutor(args.workers) as ex:
+    with ProcessPoolExecutor(args.workers, initializer=set_rule, initargs=(RULE,)) as ex:
         folds = [r for grp in ex.map(run_fold, [(d, grp, o, args.max_tiers, args.min_share) for grp in groups])
                  for r in grp]
     pols: dict[str, dict] = defaultdict(dict)

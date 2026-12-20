@@ -40,6 +40,39 @@ The app asks its sources with the benchmark's prompts
 (`../app/apps/pricer/src/sources`). A refit and a re-export are needed
 whenever those prompts, the models or the efforts change.
 
+## Exact prices
+
+`exact_policy.py` refits the policy to predict a book's value itself at every
+price (loss |estimate − V|) instead of FOPAL's price. It fits on 350 books:
+the panel, the 100 books of the December 3 rehearsal run with whatever
+sources the policy asked there, and the expert's 56 prices by hand as one
+more annotator. It scores five policies by 10-fold cross-validation on the
+panel and writes everything to `exact/`: `report.md`, the cross-validation
+records, and two policy files in the app's layout with their replay
+fixtures. `exact/parity.ts` loads those files with the app's own policy code
+and checks every replay. Nothing in `../app/` changes; the app's `price()`
+would have to honor `priceRule` before it could run one of these files.
+
+    uv run exact_policy.py [--no-hand]
+    node --experimental-strip-types policy/exact/parity.ts      # from project/
+
+`em_cascade.py --price-rule exact` runs the full report under the same
+target on the panel alone.
+
+## Time as well as money
+
+`timed_policy.py` charges 0.1¢ for every second a book waits and lets the
+policy ask several sources at once: a batch costs the sum of its API costs
+and the longest of its recorded waits. The stopping problem becomes one over
+batches, still solved exactly. With time free and batches off it reproduces
+`em_cascade.solve` cell for cell. Eight policies (exact value or FOPAL's
+price; cost only, cost + time one at a time, cost + time with batches, and
+the last with the live BookFinder agent) are cross-validated on the panel.
+The output goes to `timed/`; the exported files encode each action as a
+bitmask of sources asked together, which the app cannot run yet.
+
+    uv run timed_policy.py
+
 ## Training process
 
 Every fold repeats these steps on the nine tenths of the books it doesn't
