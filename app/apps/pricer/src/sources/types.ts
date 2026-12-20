@@ -6,6 +6,8 @@ export interface BookDescription {
   title: string;
   author: string;
   year: number | null;
+  /** As printed in the book, or null. The appraisers are told it; BookFinder is not. */
+  publisher: string | null;
   /** Digits (and X) only, or null. */
   isbn: string | null;
   lccn: string | null;
@@ -20,6 +22,7 @@ export function describeBook(entry: Entry): BookDescription {
     title,
     author: entry.authorDisplay ?? entry.authors.join(", "),
     year: entry.publicationYear,
+    publisher: entry.publisher?.replace(/\s+/g, " ").trim() || null,
     isbn: isbn || null,
     lccn: entry.lccn,
     signed: entry.signed === true

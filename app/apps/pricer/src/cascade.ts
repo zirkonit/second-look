@@ -96,10 +96,17 @@ function observations(state: CascadeState): Observation[] {
   return state.steps.map((step) => ({ tier: step.tier, value: step.value }));
 }
 
-/** What the sources are told about a book, as one comparable string. */
+/**
+ * What the sources are told about a book, as one comparable string. The
+ * publisher joins it only when there is one, so a state saved before the
+ * appraisers were told the publisher still matches a book that has none.
+ */
 export function toldAbout(entry: Entry): string {
   const book = describeBook(entry);
-  return JSON.stringify([book.title, book.author, book.year, book.isbn, book.lccn, book.signed]);
+  return JSON.stringify([
+    book.title, book.author, book.year, book.isbn, book.lccn, book.signed,
+    ...(book.publisher ? [book.publisher] : [])
+  ]);
 }
 
 function freshState(entry: Entry, policy: CascadePolicy, nowIso: string): CascadeState {

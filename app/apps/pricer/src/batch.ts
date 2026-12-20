@@ -23,6 +23,7 @@ export interface ListedBook {
   title: string;
   author: string;
   year: number | null;
+  publisher: string | null;
   /** Digits (and X), 10 or 13 of them, or null. */
   isbn: string | null;
   lccn: string | null;
@@ -80,6 +81,7 @@ export function readBooks(text: string): ListedBook[] {
       title: row["title"],
       author: row["author"] ?? "",
       year: /^\d{4}$/.test(row["year"] ?? "") ? Number(row["year"]) : null,
+      publisher: (row["publisher"] ?? "").trim() || null,
       isbn: isbn.length === 10 || isbn.length === 13 ? isbn : null,
       lccn: row["lccn"] || null,
       signed: /^(true|yes|y|1|signed)$/i.test(row["signed"] ?? "")
@@ -96,6 +98,7 @@ export function entryFor(book: ListedBook, nowIso: string): Entry {
     authors: book.author ? [book.author] : [],
     authorDisplay: book.author || null,
     publicationYear: book.year,
+    publisher: book.publisher,
     isbn13: book.isbn?.length === 13 ? book.isbn : null,
     isbn10: book.isbn?.length === 10 ? book.isbn : null,
     lccn: book.lccn,

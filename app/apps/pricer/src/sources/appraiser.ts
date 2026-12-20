@@ -4,6 +4,12 @@
  * the ones the policy's benchmark used (`bench/run_bench.py`), because the
  * policy's bias corrections are only right for the figures this prompt
  * produces. Change the wording and the policy has to be refitted.
+ *
+ * One line is not the benchmark's: "Publisher: ...", after the title, when
+ * the book's publisher is known. The first book list had no publisher, so
+ * the benchmark could not name one. Thirty books run with and without the
+ * line (`bench/publisher_test.py`) gave figures 0.98 ± 0.02 times as large
+ * with it, so the corrections stand as fitted.
  */
 import type { Entry } from "../../../../packages/shared/src/domain/types.ts";
 import type { PolicyTier } from "../../../../packages/policy/src/policy.ts";
@@ -38,6 +44,7 @@ function describe(book: BookDescription): string {
   const lines = [`Year: ${book.year ?? "unknown"}`];
   if (book.author) lines.push(`Author: ${book.author}`);
   lines.push(`Title: ${book.title}`);
+  if (book.publisher) lines.push(`Publisher: ${book.publisher}`);
   if (book.isbn) lines.push(`ISBN: ${book.isbn}`);
   if (book.lccn) lines.push(`LCCN: ${book.lccn}`);
   // The benchmark's own line for its eight signed books.

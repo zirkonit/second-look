@@ -67,9 +67,12 @@ TypeScript code and requires the same path and price as the Python replay
     cd ../policy && uv run export_policy.py
     cd ../app && corepack pnpm test
 
-The sources are asked in exactly the words the benchmark used
+The sources are asked in the words the benchmark used
 (`apps/pricer/src/sources`). The policy's corrections for each source's bias
-only hold for those prompts: change the wording, and refit.
+only hold for those prompts: change the wording, and refit. The appraisers
+are told one thing the benchmark did not have, the publisher, on a line
+after the title. Thirty books priced with and without that line came out
+0.98 ± 0.02 times as large with it, so the corrections were kept.
 
 ## Running it
 
@@ -103,7 +106,7 @@ one book on the command line) go through the same cascade:
     corepack pnpm price books.csv --bookfinder-only
 
 The list needs a `title` column and may have `book_id`, `author`, `year`,
-`isbn`, `lccn` and `signed`; no other column is read. Each settled book
+`publisher`, `isbn`, `lccn` and `signed`; no other column is read. Each settled book
 becomes one JSON line in `books.results.jsonl`: the verdict, the price, the
 value and its range, and what each source said. A run that is stopped
 resumes with the same command. `scripts/price-books.ts --help` lists the

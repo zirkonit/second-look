@@ -44,10 +44,10 @@ function fakeBookfinder(table: Record<string, Partial<BookfinderLookup>>, batche
 
 test("a list is read for what a source may be told, and nothing else", () => {
   const books = readBooks(LIST);
-  assert.deepEqual(books[0], { id: "b1", title: "Naked Lunch, a novel", author: "William S. Burroughs", year: 1992, isbn: "9780802122070", lccn: null, signed: false });
+  assert.deepEqual(books[0], { id: "b1", title: "Naked Lunch, a novel", author: "William S. Burroughs", year: 1992, publisher: null, isbn: "9780802122070", lccn: null, signed: false });
   assert.equal(books[2]!.signed, true);
   // An ISBN the benchmark marked as failing its check digit is no ISBN.
-  assert.deepEqual(books[3], { id: "b4", title: "Rembrandt", author: "Émile Verhaeren", year: 1912, isbn: null, lccn: "12-34567", signed: false });
+  assert.deepEqual(books[3], { id: "b4", title: "Rembrandt", author: "Émile Verhaeren", year: 1912, publisher: null, isbn: null, lccn: "12-34567", signed: false });
   assert.equal(JSON.stringify(books).includes("4.39"), false);
   assert.throws(() => readBooks("book_id,title\nx,A\nx,B"), /appears twice/);
   assert.throws(() => readBooks("book_id,author\nx,A"), /no title/);

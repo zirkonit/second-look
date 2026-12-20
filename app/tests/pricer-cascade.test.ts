@@ -4,7 +4,7 @@ import { createEntryFromBundle } from "../packages/shared/src/domain/merge.ts";
 import type { Entry, JobRun } from "../packages/shared/src/domain/types.ts";
 import { loadPolicy, type PolicyTier } from "../packages/policy/src/policy.ts";
 import { readCascade } from "../packages/policy/src/state.ts";
-import { MAX_FAILURES, needsPricing, retryDelayMs, runPricingPass, type PricerDeps, type PricerRepository } from "../apps/pricer/src/cascade.ts";
+import { MAX_FAILURES, needsPricing, retryDelayMs, runPricingPass, toldAbout, type PricerDeps, type PricerRepository } from "../apps/pricer/src/cascade.ts";
 import { parseBookfinderOutput, buildBookfinderTask, bookfinderUrl } from "../apps/pricer/src/sources/bookfinder.ts";
 import { buildAppraisalPrompt } from "../apps/pricer/src/sources/appraiser.ts";
 import { describeBook, type Appraisal, type Appraiser, type Bookfinder, type BookfinderLookup } from "../apps/pricer/src/sources/types.ts";
@@ -300,6 +300,16 @@ test("the sources are asked in the benchmark's words", () => {
   assert.match(prompt, /^You are an expert book appraiser with access to web search\./);
   assert.match(prompt, /Year: 1999\nAuthor: Gina L\. Barnes\nTitle: The Rise of Civilization in East Asia: The Archaeology of China, Korea and Japan\nISBN: 9780500279748\nLCCN: 93-60205\n/);
   assert.equal(bookfinderUrl(book), "https://www.bookfinder.com/isbn/9780500279748/");
+  // The publisher, when the book has one, is the one line the benchmark did not have: after the title.
+  assert.doesNotMatch(prompt, /Publisher:/);
+  const published: Entry = { ...entry, publisher: "  Thames and\n Hudson " };
+  assert.match(buildAppraisalPrompt(describeBook(published)), /\nTitle: The Rise of Civilization in East Asia: The Archaeology of China, Korea and Japan\nPublisher: Thames and Hudson\nISBN: 9780500279748\n/);
+  // BookFinder is not told the publisher.
+  assert.equal(buildBookfinderTask([describeBook(published)]), buildBookfinderTask([book]));
+  // A book with no publisher is described as it was before the line existed; one with a publisher is a different description.
+  assert.equal(toldAbout(entry), JSON.stringify([book.title, "Gina L. Barnes", 1999, "9780500279748", "93-60205", false]));
+  assert.notEqual(toldAbout(published), toldAbout(entry));
+  assert.notEqual(toldAbout({ ...published, publisher: "Thames & Hudson" }), toldAbout(published));
   const old = describeBook({ ...entry, isbn13: null, title: "Rembrandt", subtitle: null, authorDisplay: "Émile Verhaeren", publicationYear: 1912 });
   assert.match(bookfinderUrl(old), /^https:\/\/www\.bookfinder\.com\/search\/\?author=.*publicationMinYear=1912&publicationMaxYear=1912$/);
   assert.match(buildBookfinderTask([old]), /GOODSHIP: the lowest price PLUS SHIPPING among copies in Good or better condition/);

@@ -49,8 +49,8 @@ export interface CascadeState {
   policy: string;
   segment: SegmentId;
   /**
-   * What the sources were told about the book (title, author, year, ISBN,
-   * LCCN, signed), as one string. If a volunteer changes any of it while the
+   * What the sources were told about the book (title, author, year,
+   * publisher, ISBN, LCCN, signed), as one string. If a volunteer changes any of it while the
    * book is being priced, the answers so far are about a different book and
    * the pricer starts again.
    */

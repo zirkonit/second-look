@@ -8,7 +8,7 @@
  *        --title "The Egyptians" --author "Cyril Aldred" --year 1984 --lccn 83-50637
  *
  * The list is a CSV with a `title` column and any of `book_id`, `author`,
- * `year`, `isbn`, `lccn`, `signed`. No other column is read.
+ * `year`, `publisher`, `isbn`, `lccn`, `signed`. No other column is read.
  *
  *   --only b251,b252     only these ids
  *   --limit N            only the first N books
@@ -89,10 +89,10 @@ if (list) {
   books = readBooks(readFileSync(path, "utf8"));
   name = basename(path).replace(/\.csv$/i, "");
 } else {
-  const header = ["book_id", "title", "author", "year", "isbn", "lccn", "signed"];
+  const header = ["book_id", "title", "author", "year", "publisher", "isbn", "lccn", "signed"];
   const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const row = [opt["id"] ?? "book", opt["title"]!, opt["author"] ?? "", opt["year"] ?? "", opt["isbn"] ?? "", opt["lccn"] ?? "",
-    flag.has("--signed") ? "yes" : ""];
+  const row = [opt["id"] ?? "book", opt["title"]!, opt["author"] ?? "", opt["year"] ?? "", opt["publisher"] ?? "", opt["isbn"] ?? "",
+    opt["lccn"] ?? "", flag.has("--signed") ? "yes" : ""];
   books = readBooks(`${header.join(",")}\n${row.map(cell).join(",")}\n`);
   name = "one-book";
 }

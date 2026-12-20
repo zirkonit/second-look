@@ -31,7 +31,10 @@ typechecks: TypeScript is stripped at run time, and Vite does not check types.
   holds bias corrections fitted to the figures that the prompts in
   `apps/pricer/src/sources` produce. Do not reword those prompts, change the
   models or efforts, or switch which BookFinder figure is used, without
-  refitting in `../policy` and re-exporting.
+  refitting in `../policy` and re-exporting. The appraisers' "Publisher:"
+  line is the one addition made without a refit: it was tested first on 30
+  books (`../bench/publisher_test.py`, `../policy/publisher_compare.py`) and
+  did not shift the figures. BookFinder is not told the publisher.
 - **`policy.ts` mirrors Python.** It reimplements `posterior()`, `replay()` and
   `price()` from `../policy/em_cascade.py`. `tests/policy-parity.test.ts` must
   keep passing against `fixtures.json`; regenerate both files together. The
@@ -52,8 +55,8 @@ typechecks: TypeScript is stripped at run time, and Vite does not check types.
   shows it as needing review whether or not the reader flagged it
   (`standingOf` in `verdict.ts`).
 - **What the sources were told is part of the state.** `CascadeState.book`
-  records the description (title, author, year, ISBN, LCCN, signed) the
-  answers are about. If the entry no longer matches it, the cascade starts
+  records the description (title, author, year, publisher, ISBN, LCCN,
+  signed) the answers are about. If the entry no longer matches it, the cascade starts
   again and drops an answer that was in flight. Anything new that goes into
   a prompt must go into `toldAbout()` too.
 - **BookFinder is not asked about a signed copy.** That is a rule in
